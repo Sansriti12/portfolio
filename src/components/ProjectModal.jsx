@@ -1,0 +1,294 @@
+import React, { useState, useEffect } from "react";
+import {
+  X,
+  ExternalLink,
+  ArrowRight,
+  Copy,
+  Check,
+  Terminal,
+  BarChart3,
+  FileText,
+} from "lucide-react";
+import { GitHubIcon } from "./BrandIcons";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+
+export default function ProjectModal({ project, onClose }) {
+  const [activeTab, setActiveTab] = useState("case-study");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setActiveTab("case-study");
+    setCopied(false);
+  }, [project]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  if (!project) return null;
+
+  const copySnippet = () => {
+    navigator.clipboard.writeText(project.snippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 border-b border-[var(--border)] bg-[var(--surface)]">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
+                {project.status}
+              </span>
+              <span className="text-xs text-[var(--text-muted)]">
+                {project.badge}
+              </span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight">
+              {project.title}
+            </h3>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Pipeline Strip */}
+        <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span className="text-[var(--text-muted)] mr-1">PIPELINE:</span>
+          {project.pipeline.map((step, idx) => (
+            <React.Fragment key={step}>
+              <span className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)]">
+                {step}
+              </span>
+              {idx < project.pipeline.length - 1 && (
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+        {/* Tabs */}
+        <div className="px-5 pt-3 flex items-center gap-2 border-b border-[var(--border)]">
+          <button
+            onClick={() => setActiveTab("case-study")}
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+              activeTab === "case-study"
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5" />
+            BA / DA Case Study
+          </button>
+          <button
+            onClick={() => setActiveTab("metrics")}
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+              activeTab === "metrics"
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5" />
+            Visual Metrics
+          </button>
+          <button
+            onClick={() => setActiveTab("code")}
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+              activeTab === "code"
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            <Terminal className="w-3.5 h-3.5" />
+            SQL / Python Snippet
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-5 space-y-4">
+          {activeTab === "case-study" && (
+            <div className="space-y-4 text-sm">
+              <div>
+                <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
+                  1. Business Problem
+                </h4>
+                <p className="text-[var(--text-muted)] leading-relaxed">
+                  {project.problem}
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
+                  2. Methodology &amp; Execution
+                </h4>
+                <p className="text-[var(--text-muted)] leading-relaxed">
+                  {project.methodology}
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
+                  3. Key Insights
+                </h4>
+                <ul className="list-disc pl-5 space-y-1 text-[var(--text-muted)]">
+                  {project.insights.map((ins, i) => (
+                    <li key={i}>{ins}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]">
+                <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--success)] mb-1">
+                  4. Business Recommendation
+                </h4>
+                <p className="text-xs sm:text-sm text-[var(--text)]">
+                  {project.recommendation}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "metrics" && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                  {project.chartTitle}
+                </h4>
+                <span className="text-xs font-mono text-[var(--accent)]">
+                  {project.metric}
+                </span>
+              </div>
+              <div className="h-60 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={project.chartData}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="var(--border)"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="stage"
+                      tick={{ fill: "var(--text-muted)", fontSize: 12 }}
+                      axisLine={{ stroke: "var(--border)" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      domain={[0, 100]}
+                      tick={{ fill: "var(--text-muted)", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--surface)",
+                        borderColor: "var(--border-strong)",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        color: "var(--text)",
+                      }}
+                    />
+                    <Bar
+                      dataKey="score"
+                      fill="var(--accent)"
+                      radius={[6, 6, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "code" && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
+                  {project.snippetTitle}
+                </span>
+                <button
+                  onClick={copySnippet}
+                  className="flex items-center gap-1 text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[var(--success)]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+              <pre className="p-4 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs font-mono overflow-x-auto leading-relaxed text-[var(--text)]">
+                <code>{project.snippet}</code>
+              </pre>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="p-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
+              >
+                <GitHubIcon className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+            )}
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Live Deployment
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
