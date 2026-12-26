@@ -8,6 +8,7 @@ import {
   Terminal,
   BarChart3,
   FileText,
+  Lock,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandIcons";
 import {
@@ -173,17 +174,20 @@ export default function ProjectModal({ project, onClose }) {
 
           {activeTab === "metrics" && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
                   {project.chartTitle}
                 </h4>
                 <span className="text-xs font-mono text-[var(--accent)]">
-                  {project.metric}
+                  {project.yAxisLabel}
                 </span>
               </div>
-              <div className="h-60 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+              <div className="h-64 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={project.chartData}>
+                  <BarChart
+                    data={project.chartData}
+                    margin={{ top: 10, right: 12, left: 12, bottom: 4 }}
+                  >
                     <CartesianGrid
                       strokeDasharray="3 3"
                       stroke="var(--border)"
@@ -196,10 +200,19 @@ export default function ProjectModal({ project, onClose }) {
                       tickLine={false}
                     />
                     <YAxis
-                      domain={[0, 100]}
                       tick={{ fill: "var(--text-muted)", fontSize: 12 }}
                       axisLine={false}
                       tickLine={false}
+                      label={{
+                        value: project.yAxisLabel,
+                        angle: -90,
+                        position: "insideLeft",
+                        style: {
+                          fill: "var(--text-muted)",
+                          fontSize: 11,
+                          textAnchor: "middle",
+                        },
+                      }}
                     />
                     <Tooltip
                       contentStyle={{
@@ -218,6 +231,11 @@ export default function ProjectModal({ project, onClose }) {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              {project.chartNote && (
+                <p className="text-xs text-[var(--text-muted)] italic">
+                  {project.chartNote}
+                </p>
+              )}
             </div>
           )}
 
@@ -283,8 +301,14 @@ export default function ProjectModal({ project, onClose }) {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                Live Deployment
+                {project.liveLabel || "Live Demo"}
               </a>
+            )}
+            {!project.live && project.internalOnly && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs text-[var(--text-muted)]">
+                <Lock className="w-3.5 h-3.5" />
+                Internal Company Portal
+              </span>
             )}
           </div>
         </div>

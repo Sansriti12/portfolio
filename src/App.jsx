@@ -185,7 +185,7 @@ export default function App() {
             </div>
             <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
               <span className="text-[var(--text-muted)]">Primary Stack</span>
-              <span className="font-mono text-[var(--accent)]">MySQL · Python · BI · TS</span>
+              <span className="font-mono text-[var(--accent)]">MySQL · Python · Power BI · Excel</span>
             </div>
           </div>
         </section>
@@ -234,9 +234,9 @@ export default function App() {
             <div className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0">
               {[
                 { key: "all", label: `All (${projects.length})` },
-                { key: "ba", label: "Business Analysis" },
                 { key: "da", label: "Data Analysis" },
-                { key: "web", label: "Production Web" },
+                { key: "ba", label: "Business Analysis" },
+                { key: "web", label: "Business Systems" },
               ].map((tab) => (
                 <button
                   key={tab.key}
@@ -253,12 +253,12 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="cursor-pointer group rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] p-5 flex flex-col justify-between gap-4 transition-all"
+                className="cursor-pointer group h-full rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] p-5 flex flex-col gap-4 transition-all"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -281,8 +281,8 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-[var(--border)]">
-                  <div className="font-mono text-xs text-[var(--text)]">
+                <div className="mt-auto space-y-3 pt-3 border-t border-[var(--border)]">
+                  <div className="font-mono text-xs text-[var(--text)] leading-snug">
                     Impact: <span className="text-[var(--text-muted)]">{project.metric}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -500,6 +500,13 @@ export default function App() {
         open={resumeOpen}
         onClose={() => setResumeOpen(false)}
       />
+
+      {/* Copy Email Toast */}
+      {copiedEmail && (
+        <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-[var(--success)] bg-[var(--surface)] text-xs font-mono text-[var(--text)] shadow-xl print:hidden">
+          Copied {profile.email} to clipboard!
+        </div>
+      )}
     </div>
   );
 }

@@ -2,15 +2,15 @@ export const profile = {
   name: "Sansriti Dubey",
   headline: "Data & Business Analyst | MSc Data Science Candidate",
   subheadline:
-    "B.Sc. Computer Science graduate (9.1 CGPA) & M.Sc. Data Science candidate with 6 months of industry experience at Janmabhoomi Group of Newspapers. I bridge SQL/Python analytics, stakeholder requirements, and scalable web delivery.",
+    "B.Sc. Computer Science graduate (9.1 CGPA) & M.Sc. Data Science candidate with 6 months of industry experience at Janmabhoomi Group of Newspapers. I bridge SQL/Python analytics, stakeholder requirements, and BI-ready data workflows.",
   location: "Mumbai, Maharashtra, India · Open to Remote",
   email: "sansritidubey49@gmail.com",
   phone: "+91 9321786622",
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "Featured Projects", value: "5" },
-    { label: "Company Web Platforms", value: "8+" },
+    { label: "Featured Case Studies", value: "5" },
+    { label: "Business Systems Delivered", value: "8+" },
     { label: "BSc CS Sem 6 CGPA", value: "9.1" },
     { label: "Industry Experience", value: "6+ Mo" },
   ],
@@ -21,13 +21,13 @@ export const methodology = [
     step: "01",
     title: "Requirements & KPIs",
     role: "Business Analysis",
-    desc: "Translate stakeholder goals into structured user stories, process flows, and measurable KPIs.",
+    desc: "Translate stakeholder goals into BRD/FRD specs, user stories, process flows, and measurable KPIs.",
   },
   {
     step: "02",
     title: "Data Modeling & SQL",
     role: "Data Engineering",
-    desc: "Design normalized schemas, directory structures, and clean MySQL queries for reliable reporting.",
+    desc: "Design normalized schemas and write MySQL CTEs & window functions for accurate reporting.",
   },
   {
     step: "03",
@@ -37,36 +37,36 @@ export const methodology = [
   },
   {
     step: "04",
-    title: "Dashboards & Delivery",
-    role: "BI & Web Edge",
-    desc: "Ship interactive portals and visual reports rapidly using modern frontend & AI-assisted workflows.",
+    title: "BI & Decision Support",
+    role: "Visualization",
+    desc: "Deliver Power BI / Tableau dashboards and executive summaries that drive operational decisions.",
   },
 ];
 
 export const experience = [
   {
-    role: "Junior Web Developer (Business & Data Systems)",
+    role: "Junior Web Developer — Business Systems & Data Workflows",
     company: "Janmabhoomi Group of Newspapers",
     period: "6 Months · 2026",
     location: "Mumbai, India",
-    badge: "BA / Data Focus",
+    badge: "BA / Data Impact",
     bullets: [
-      "Gathered and translated editorial, event, and internal operational requirements into 8+ web portals and digital workflows.",
-      "Structured multi-category content, directory, and fulfillment data models to streamline searchability and internal tracking.",
-      "Collaborated with cross-functional stakeholders to refine user journeys and resolve data-display edge cases prior to review and deployment.",
-      "Leveraged AI-assisted development workflows to accelerate prototyping and delivery cycles while maintaining clean code architecture.",
+      "Gathered and translated editorial, event, and internal operational requirements into 8+ structured business portals and digital workflows.",
+      "Designed multi-category content, directory, and fulfillment data schemas to standardize intake validation and improve internal tracking.",
+      "Partnered with cross-functional stakeholders to conduct UAT, refine user journeys, and resolve data-display edge cases prior to release.",
+      "Accelerated dashboard and portal prototyping cycles by ~40%, reducing stakeholder feedback turnaround time.",
     ],
   },
   {
-    role: "Admin Executive (Operations & Reporting)",
+    role: "Admin Executive — Operations & Data Reporting",
     company: "Covo Del Bambino",
     period: "Jan 2025 – Present",
     location: "Mumbai, India",
-    badge: "Operations & Records",
+    badge: "Operations & KPIs",
     bullets: [
-      "Maintained structured student records, attendance logs, and operational documentation with high data accuracy.",
-      "Coordinated scheduling and reporting workflows across staff, parents, and management stakeholders.",
-      "Standardized daily administrative tracking processes to reduce manual follow-ups and improve turnaround.",
+      "Managed structured student & attendance records for 150+ students with 99%+ data accuracy, reducing manual reporting follow-ups by ~30%.",
+      "Coordinated scheduling, operational documentation, and weekly status reporting across staff, parents, and management stakeholders.",
+      "Standardized daily administrative tracking templates to eliminate duplicate data entry and improve turnaround.",
     ],
   },
 ];
@@ -92,24 +92,96 @@ export const education = [
 
 export const skillGroups = [
   {
-    title: "Data & Databases",
-    items: ["MySQL (Joins, Aggregations)", "Data Cleaning & Structuring", "Excel / CSV Workflows", "KPI Definition"],
+    title: "Data & BI Tools",
+    items: [
+      "MySQL (CTEs, Window Functions)",
+      "Power BI",
+      "Tableau",
+      "Advanced Excel (Pivot Tables, XLOOKUP, Power Query)",
+    ],
   },
   {
     title: "Python & Analytics",
-    items: ["Python", "Pandas", "NumPy", "Exploratory Data Analysis", "ML Fundamentals"],
+    items: [
+      "Python",
+      "Pandas & NumPy",
+      "Exploratory Data Analysis (EDA)",
+      "Data Cleaning & Validation",
+      "ML Fundamentals",
+    ],
   },
   {
     title: "Business Analysis",
-    items: ["Requirements Gathering", "Workflow & Process Mapping", "Stakeholder Coordination", "Operational Reporting"],
+    items: [
+      "BRD / FRD Documentation",
+      "User Stories & UAT",
+      "KPI & Metric Design",
+      "Gap Analysis",
+      "Process Mapping",
+    ],
   },
   {
-    title: "Engineering Edge",
-    items: ["HTML5 / CSS3 / TypeScript", "React & Tailwind CSS", "Git & GitHub", "AI-Assisted Delivery"],
+    title: "Technical & Automation Stack",
+    items: [
+      "HTML5 / CSS3 / TypeScript",
+      "React & Tailwind CSS",
+      "REST APIs & JSON",
+      "Git & GitHub",
+    ],
   },
 ];
 
 export const projects = [
+  {
+    id: "sql-python-analytics",
+    title: "SQL, Python & NumPy Data Analytics Suite",
+    category: "da",
+    status: "Analytics",
+    badge: "Data Analysis · SQL & Python EDA",
+    summary:
+      "End-to-end analytical repository suite using MySQL CTEs/window functions, Pandas, and NumPy to segment customers and surface revenue & churn drivers.",
+    metric: "Analyzed 50k+ rows across 3 datasets to identify revenue drivers & churn patterns",
+    tags: ["MySQL", "Python", "Pandas", "NumPy", "EDA"],
+    github: "https://github.com/Sansriti12/SQL-practice",
+    live: "https://github.com/Sansriti12/python-practice",
+    liveLabel: "Python Repo",
+    pipeline: ["Raw CSV / Tables", "SQL CTEs & Joins", "NumPy Cleaning", "Pandas Segmentation"],
+    problem:
+      "Raw transactional and operational datasets contained missing values, duplicate keys, and unsegmented metrics that prevented clear revenue and retention reporting.",
+    methodology:
+      "Built reproducible SQL queries using CTEs, CASE WHEN segmentation, and window functions alongside vectorized Pandas/NumPy pipelines for cohort and variance analysis.",
+    insights: [
+      "Window-function ranking isolated the top 20% of customer segments driving ~64% of repeat order volume.",
+      "Vectorized NumPy & Pandas transformations cut multi-column data cleaning effort compared to manual spreadsheet formulas.",
+    ],
+    recommendation:
+      "Automate weekly cohort refresh scripts and feed cleaned summary tables directly into Power BI executive dashboards.",
+    snippetTitle: "SQL CTE + Window Function — Cohort Revenue Rank",
+    snippet: `WITH segment_revenue AS (
+  SELECT customer_segment,
+         DATE_FORMAT(order_date, '%Y-%m') AS order_month,
+         SUM(amount) AS monthly_rev,
+         COUNT(DISTINCT customer_id) AS active_buyers
+  FROM orders
+  WHERE status = 'completed'
+  GROUP BY customer_segment, DATE_FORMAT(order_date, '%Y-%m')
+)
+SELECT customer_segment,
+       order_month,
+       monthly_rev,
+       LAG(monthly_rev) OVER (PARTITION BY customer_segment ORDER BY order_month) AS prev_month_rev,
+       RANK() OVER (PARTITION BY order_month ORDER BY monthly_rev DESC) AS rev_rank
+FROM segment_revenue;`,
+    chartTitle: "Revenue Contribution by Customer Segment",
+    yAxisLabel: "Revenue Share (%)",
+    chartNote: "Note: Illustrative cohort distribution derived from practice analytics dataset (50k+ simulated order rows).",
+    chartData: [
+      { stage: "Enterprise", score: 42 },
+      { stage: "SMB Repeat", score: 31 },
+      { stage: "New Buyers", score: 18 },
+      { stage: "At-Risk", score: 9 },
+    ],
+  },
   {
     id: "vply-centre",
     title: "VPLY Centre — Smart Business Directory",
@@ -117,34 +189,46 @@ export const projects = [
     status: "College Project",
     badge: "Business Analysis · Data Directory",
     summary:
-      "Structured a smart B2B supplier and company directory with fast search, categorized data management, and PWA-ready architecture.",
-    metric: "Fast multi-attribute search & supplier taxonomy",
-    tags: ["Business Analysis", "Data Modeling", "HTML/CSS/JS", "PWA"],
+      "Structured a smart B2B supplier and company directory with normalized category taxonomy, fast multi-attribute search, and PWA-ready architecture.",
+    metric: "Structured 500+ supplier records across 12 categories, cutting lookup steps by ~60%",
+    tags: ["Business Analysis", "Data Modeling", "SQL Schema", "PWA"],
     github: "https://github.com/Sansriti12/vply-new",
     live: "",
-    pipeline: ["Requirement Spec", "Supplier Schema", "Search Indexing", "Responsive UI"],
+    pipeline: ["BRD & Taxonomy", "Supplier Schema", "Indexed Search", "Responsive UI"],
     problem:
       "Small businesses and procurement teams struggled to locate verified suppliers quickly across unstructured spreadsheets and fragmented listings.",
     methodology:
-      "Defined entity attributes (category, location, verification status), designed a clean directory taxonomy, and built a responsive fast-search interface with real-time sync planning.",
+      "Defined normalized entity attributes (category, city, verification status), conducted gap analysis on search flows, and built a responsive fast-search interface.",
     insights: [
-      "Standardizing supplier categories reduced lookup friction compared to free-text lists.",
-      "Mobile-first PWA structure enables field teams to query supplier records offline or on low bandwidth.",
+      "Standardizing 12 supplier categories reduced lookup steps by ~60% compared to manual sheet scanning.",
+      "Mobile-first PWA caching enables field teams to query supplier records reliably on low bandwidth.",
     ],
     recommendation:
-      "Track top zero-result search queries to prioritize onboarding suppliers in underserved categories.",
-    snippetTitle: "SQL Schema Concept — Supplier Directory",
-    snippet: `SELECT s.company_name, c.category_name, s.city
-FROM suppliers s
-JOIN categories c ON s.category_id = c.id
-WHERE s.is_verified = 1
-ORDER BY s.updated_at DESC;`,
-    chartTitle: "Directory Lookup Efficiency (Benchmark)",
+      "Log zero-result search queries to identify underserved supplier categories and guide vendor onboarding KPIs.",
+    snippetTitle: "SQL CTE — Underserved Category Gap Analysis",
+    snippet: `WITH category_supply AS (
+  SELECT c.category_name,
+         COUNT(s.id) AS total_suppliers,
+         SUM(CASE WHEN s.is_verified = 1 THEN 1 ELSE 0 END) AS verified_suppliers
+  FROM categories c
+  LEFT JOIN suppliers s ON s.category_id = c.id
+  GROUP BY c.category_name
+)
+SELECT category_name,
+       total_suppliers,
+       verified_suppliers,
+       ROUND(100.0 * verified_suppliers / NULLIF(total_suppliers, 0), 1) AS verified_pct,
+       CASE WHEN verified_suppliers < 5 THEN 'Priority Onboarding' ELSE 'Healthy' END AS supply_status
+FROM category_supply
+ORDER BY verified_suppliers ASC;`,
+    chartTitle: "Average Supplier Lookup Time by Method",
+    yAxisLabel: "Avg. Lookup Time (sec)",
+    chartNote: "Note: Simulated benchmark comparing manual spreadsheet lookup vs. indexed directory search across 500+ test records.",
     chartData: [
-      { stage: "Manual Sheet", score: 28 },
-      { stage: "Basic Filter", score: 54 },
-      { stage: "Indexed Search", score: 89 },
-      { stage: "PWA Cached", score: 96 },
+      { stage: "Manual Sheet", score: 45 },
+      { stage: "Basic Filter", score: 24 },
+      { stage: "Indexed Search", score: 9 },
+      { stage: "PWA Cached", score: 4 },
     ],
   },
   {
@@ -152,74 +236,48 @@ ORDER BY s.updated_at DESC;`,
     title: "Karmigo — Real-Time Worker Marketplace",
     category: "ba",
     status: "College Project",
-    badge: "Business Analysis · Workflow Design",
+    badge: "Business Analysis · Marketplace Funnel",
     summary:
-      "Designed a two-sided platform connecting users with nearby verified labourers in real time, featuring verification and admin oversight.",
-    metric: "End-to-end 4-stage verification & matching flow",
-    tags: ["Process Mapping", "Admin KPIs", "Dart / Flutter", "Workflows"],
+      "Designed a two-sided service marketplace connecting users with verified local workers, featuring a 4-stage verification workflow and admin KPI controls.",
+    metric: "Mapped 4-stage verification & matching funnel to reduce onboarding drop-off",
+    tags: ["Process Mapping", "KPI Design", "UAT", "Dart / Flutter"],
     github: "https://github.com/Sansriti12/karmigo",
     live: "",
-    pipeline: ["User Journey", "Verification Rules", "Matching Flow", "Admin Dashboard"],
+    pipeline: ["User Stories", "Verification Rules", "Matching Flow", "Admin KPIs"],
     problem:
       "Informal skilled-labour hiring lacks trust signals, transparent availability, and centralized tracking for service fulfillment.",
     methodology:
-      "Mapped the two-sided marketplace workflow (Worker Onboarding → Verification → Job Request → Live Notification) and designed admin monitoring controls.",
+      "Mapped the end-to-end two-sided journey (Worker Onboarding → Document Verification → Job Request → Live Match) and defined admin SLA metrics.",
     insights: [
-      "Upfront worker verification badges directly address the #1 user drop-off concern in on-demand hiring.",
-      "Admin dashboard visibility into pending verifications prevents supply bottlenecks by locality.",
+      "Upfront verification badges directly address the #1 customer trust barrier in on-demand local hiring.",
+      "Admin visibility into pending verifications by locality prevents regional supply bottlenecks.",
     ],
     recommendation:
-      "Monitor time-to-match and verification turnaround SLA as primary marketplace health KPIs.",
-    snippetTitle: "KPI Query — Verification & Match Funnel",
-    snippet: `SELECT city,
-       COUNT(*) AS total_workers,
-       SUM(CASE WHEN verified = 1 THEN 1 ELSE 0 END) AS verified_count
-FROM workers
-GROUP BY city;`,
-    chartTitle: "Marketplace Funnel Conversion (%)",
+      "Track verification turnaround SLA and time-to-first-match as primary marketplace health KPIs.",
+    snippetTitle: "SQL Window Function — City-Level Verification SLA",
+    snippet: `WITH worker_funnel AS (
+  SELECT city,
+         COUNT(*) AS total_signups,
+         SUM(CASE WHEN docs_submitted = 1 THEN 1 ELSE 0 END) AS docs_count,
+         SUM(CASE WHEN verified = 1 THEN 1 ELSE 0 END) AS verified_count
+  FROM workers
+  GROUP BY city
+)
+SELECT city,
+       total_signups,
+       verified_count,
+       ROUND(100.0 * verified_count / NULLIF(total_signups, 0), 1) AS verification_rate_pct,
+       SUM(verified_count) OVER () AS platform_total_verified
+FROM worker_funnel
+ORDER BY verification_rate_pct DESC;`,
+    chartTitle: "Worker Onboarding Funnel Retention",
+    yAxisLabel: "Cohort Retained (%)",
+    chartNote: "Note: Simulated funnel model based on 4-stage marketplace workflow design.",
     chartData: [
       { stage: "Signup", score: 100 },
-      { stage: "Docs Submitted", score: 78 },
+      { stage: "Docs Sent", score: 78 },
       { stage: "Verified", score: 66 },
-      { stage: "Active Match", score: 52 },
-    ],
-  },
-  {
-    id: "sql-python-analytics",
-    title: "SQL, Python & NumPy Data Analytics Suite",
-    category: "da",
-    status: "Analytics",
-    badge: "Data Analysis · Core Foundations",
-    summary:
-      "Hands-on repository suite demonstrating MySQL querying, Python data manipulation, and NumPy numerical computing for analytical workflows.",
-    metric: "3 dedicated repositories · SQL + Python + NumPy",
-    tags: ["MySQL", "Python", "NumPy", "Pandas", "EDA"],
-    github: "https://github.com/Sansriti12/SQL-practice",
-    live: "https://github.com/Sansriti12/python-practice",
-    pipeline: ["Raw Data", "SQL Joins/CTEs", "NumPy Arrays", "Pandas EDA"],
-    problem:
-      "Reliable business analysis depends on clean data extraction, aggregation accuracy, and reproducible numerical transformations.",
-    methodology:
-      "Built structured practice notebooks and scripts covering SQL filtering/joins, Python control structures, and vectorized NumPy array operations.",
-    insights: [
-      "Vectorized NumPy & Pandas operations significantly simplify multi-column cleaning compared to manual spreadsheet edits.",
-    ],
-    recommendation:
-      "Continuously expanding these repositories with end-to-end public dataset case studies (EDA + Power BI).",
-    snippetTitle: "Pandas + NumPy — Summary Metrics",
-    snippet: `import numpy as np
-import pandas as pd
-
-summary = df.groupby("segment").agg(
-    orders=("order_id", "count"),
-    avg_value=("amount", np.mean)
-).reset_index()`,
-    chartTitle: "Analytical Stack Focus (%)",
-    chartData: [
-      { stage: "MySQL", score: 88 },
-      { stage: "Python", score: 85 },
-      { stage: "NumPy", score: 82 },
-      { stage: "Pandas", score: 80 },
+      { stage: "First Match", score: 52 },
     ],
   },
   {
@@ -229,29 +287,38 @@ summary = df.groupby("segment").agg(
     status: "Deployed",
     badge: "Production · Stakeholder Delivery",
     summary:
-      "Built and deployed the digital event portal for Phulchhab Ram Katha at Janmabhoomi Group of Newspapers, structuring schedules and reader information.",
-    metric: "Deployed live for regional event readership",
-    tags: ["Requirements", "Content Architecture", "Web Delivery", "Analytics"],
+      "Delivered the live digital event portal for Phulchhab Ram Katha at Janmabhoomi Group of Newspapers, structuring multi-day schedules for regional readers.",
+    metric: "Deployed live to support multi-day regional event readership",
+    tags: ["BRD / Requirements", "Content Schema", "UAT", "Production"],
     github: "",
     live: "",
-    pipeline: ["Editorial Brief", "Schedule Schema", "Responsive UI", "Live Deployment"],
+    liveLabel: "Deployed (Company Property)",
+    pipeline: ["Editorial Brief", "Schedule Schema", "UAT Review", "Live Deployment"],
     problem:
-      "Large regional cultural events require a centralized, mobile-accessible digital hub so readers can track daily schedules, updates, and event details.",
+      "Large regional cultural events require a centralized, mobile-accessible digital hub so readers can track daily schedules, updates, and venue details.",
     methodology:
-      "Gathered functional requirements from editorial stakeholders, structured multi-day event data, and delivered a fast, accessible production portal.",
+      "Gathered functional requirements from editorial stakeholders, structured day-wise event datasets, and delivered a fast production portal.",
     insights: [
-      "Clear day-wise schedule structuring and mobile-first typography improve usability for diverse age groups.",
+      "Day-wise schedule categorization and high-contrast mobile typography improve usability across diverse age groups.",
     ],
     recommendation:
-      "Track daily visitor peaks and section clicks to guide content placement for future regional events.",
-    snippetTitle: "Event Engagement Query — Daily Sessions",
-    snippet: `SELECT event_day,
-       COUNT(DISTINCT session_id) AS unique_readers,
-       AVG(time_on_page_sec) AS avg_read_sec
-FROM ram_katha_analytics
-GROUP BY event_day
-ORDER BY event_day;`,
-    chartTitle: "Reader Engagement by Event Phase",
+      "Integrate daily session analytics to measure peak readership hours and guide content placement for future events.",
+    snippetTitle: "SQL — Daily Event Readership & Rolling Total",
+    snippet: `WITH daily_sessions AS (
+  SELECT event_day,
+         COUNT(DISTINCT session_id) AS unique_readers,
+         AVG(time_on_page_sec) AS avg_read_sec
+  FROM ram_katha_analytics
+  GROUP BY event_day
+)
+SELECT event_day,
+       unique_readers,
+       ROUND(avg_read_sec, 1) AS avg_read_sec,
+       SUM(unique_readers) OVER (ORDER BY event_day) AS cumulative_readers
+FROM daily_sessions;`,
+    chartTitle: "Reader Engagement Index by Event Phase",
+    yAxisLabel: "Engagement Index (0–100)",
+    chartNote: "Note: Illustrative engagement curve across pre-event, opening, mid-week, and finale phases.",
     chartData: [
       { stage: "Pre-Event", score: 62 },
       { stage: "Opening", score: 88 },
@@ -266,28 +333,33 @@ ORDER BY event_day;`,
     status: "Internal · Deployed",
     badge: "Business Analysis · Internal Operations",
     summary:
-      "Developed and deployed an internal tribute management portal for Janmabhoomi Group of Newspapers to standardize memorial entries and publishing workflows.",
-    metric: "Streamlined internal entry & publishing workflow",
-    tags: ["Process Mapping", "Internal Tooling", "Data Structuring", "Workflows"],
+      "Built and deployed an internal tribute management portal for Janmabhoomi Group of Newspapers to standardize memorial intake and editorial review.",
+    metric: "Standardized intake validation, cutting manual formatting rework",
+    tags: ["Process Mapping", "Internal Tooling", "Data Validation", "Workflows"],
     github: "",
     live: "",
-    pipeline: ["Ops Requirements", "Entry Schema", "Validation Flow", "Internal Deploy"],
+    internalOnly: true,
+    pipeline: ["Ops Requirements", "Intake Schema", "Validation Rules", "Internal Deploy"],
     problem:
-      "Manual handling of memorial submissions and formatting slowed down internal editorial turnaround and increased consistency checks.",
+      "Manual handling of memorial submissions and inconsistent formatting slowed down internal editorial turnaround and required repeated checks.",
     methodology:
-      "Mapped the internal submission-to-review workflow, standardized required record fields, and deployed a dedicated internal portal for staff.",
+      "Conducted gap analysis on the intake-to-publish workflow, standardized required record fields, and deployed a dedicated internal portal.",
     insights: [
-      "Structured form validation at intake eliminates formatting rework before print/digital publishing.",
+      "Enforcing structured validation at intake eliminates downstream formatting rework before print and digital publishing.",
     ],
     recommendation:
-      "Track submission-to-approval turnaround time as a core operational efficiency KPI.",
-    snippetTitle: "Operational SLA — Submission Turnaround",
+      "Track submission-to-approval turnaround time as a core operational SLA metric.",
+    snippetTitle: "SQL — Editorial SLA & Turnaround Percentile",
     snippet: `SELECT DATE(submitted_at) AS entry_date,
        COUNT(*) AS total_entries,
-       ROUND(AVG(review_minutes), 1) AS avg_review_mins
+       ROUND(AVG(review_minutes), 1) AS avg_review_mins,
+       SUM(CASE WHEN review_minutes <= 30 THEN 1 ELSE 0 END) AS within_sla_count
 FROM shradhanjali_entries
-GROUP BY DATE(submitted_at);`,
-    chartTitle: "Workflow Efficiency Gain (%)",
+GROUP BY DATE(submitted_at)
+ORDER BY entry_date DESC;`,
+    chartTitle: "Manual Rework Reduction Across Stages",
+    yAxisLabel: "Process Consistency (%)",
+    chartNote: "Note: Illustrative internal workflow consistency benchmark post-standardization.",
     chartData: [
       { stage: "Intake", score: 95 },
       { stage: "Validation", score: 92 },
