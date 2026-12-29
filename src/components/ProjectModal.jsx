@@ -8,7 +8,8 @@ import {
   Terminal,
   BarChart3,
   FileText,
-  Lock,
+  Download,
+  LayoutDashboard,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandIcons";
 import {
@@ -127,8 +128,21 @@ export default function ProjectModal({ project, onClose }) {
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
-            SQL / Python Snippet
+            {project.codeTabLabel || "Formulas & Output"}
           </button>
+          {project.dashboardPdf && (
+            <button
+              onClick={() => setActiveTab("dashboard")}
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                activeTab === "dashboard"
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              Excel Dashboard
+            </button>
+          )}
         </div>
 
         {/* Body */}
@@ -225,6 +239,7 @@ export default function ProjectModal({ project, onClose }) {
                     />
                     <Bar
                       dataKey="score"
+                      name="Purchase rate (%)"
                       fill="var(--accent)"
                       radius={[6, 6, 0, 0]}
                     />
@@ -236,6 +251,43 @@ export default function ProjectModal({ project, onClose }) {
                   {project.chartNote}
                 </p>
               )}
+            </div>
+          )}
+
+          {activeTab === "dashboard" && project.dashboardPdf && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
+                  Actual Excel Dashboard Export (Page 1)
+                </span>
+                <a
+                  href={project.dashboardPdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  Open Full PDF
+                </a>
+              </div>
+              <object
+                data={`${project.dashboardPdf}#page=1&view=FitH&toolbar=0&navpanes=0`}
+                type="application/pdf"
+                className="w-full h-80 rounded-lg border border-[var(--border)] bg-white"
+              >
+                <div className="p-6 text-center text-xs text-[var(--text-muted)]">
+                  PDF preview unavailable in this browser.{" "}
+                  <a
+                    href={project.dashboardPdf}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--accent)] underline"
+                  >
+                    Click here to view the Excel Dashboard PDF
+                  </a>
+                  .
+                </div>
+              </object>
             </div>
           )}
 
@@ -293,22 +345,26 @@ export default function ProjectModal({ project, onClose }) {
                 GitHub
               </a>
             )}
-            {project.live && (
+            {project.workbookUrl && (
               <a
-                href={project.live}
+                href={project.workbookUrl}
+                download
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Excel (.xlsx)
+              </a>
+            )}
+            {project.dashboardPdf && (
+              <a
+                href={project.dashboardPdf}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                {project.liveLabel || "Live Demo"}
+                Dashboard PDF
               </a>
-            )}
-            {!project.live && project.internalOnly && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs text-[var(--text-muted)]">
-                <Lock className="w-3.5 h-3.5" />
-                Internal Company Portal
-              </span>
             )}
           </div>
         </div>

@@ -224,36 +224,21 @@ export default function App() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                Featured Case Studies &amp; Production Work
+                Featured Data Analytics Case Study
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-                Click any card to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Visual Metrics, and SQL/Python Snippets</span>.
+                Click the card to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Visual Metrics, Excel Formulas, and Actual Dashboard</span>.
               </p>
-            </div>
-
-            <div className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0">
-              {[
-                { key: "all", label: `All (${projects.length})` },
-                { key: "da", label: "Data Analysis" },
-                { key: "ba", label: "Business Analysis" },
-                { key: "web", label: "Business Systems" },
-              ].map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setFilter(tab.key)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    filter === tab.key
-                      ? "bg-[var(--accent)] text-[var(--accent-fg)] font-semibold"
-                      : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          <div
+            className={
+              filteredProjects.length === 1
+                ? "grid grid-cols-1 max-w-3xl gap-4"
+                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
+            }
+          >
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
