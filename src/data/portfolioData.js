@@ -60,7 +60,7 @@ export const experience = [
   {
     role: "Admin Executive — Operations & Data Reporting",
     company: "Covo Del Bambino",
-    period: "Jan 2025 – Present",
+    period: "Jan 2025 – June 2026",
     location: "Mumbai, India",
     badge: "Operations & KPIs",
     bullets: [
