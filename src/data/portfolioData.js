@@ -2,16 +2,16 @@ export const profile = {
   name: "Sansriti Dubey",
   headline: "Data & Business Analyst | MSc Data Science Candidate",
   subheadline:
-    "B.Sc. Computer Science graduate (9.4 CGPA) & M.Sc. Data Science candidate with 6 months of industry experience at Janmabhoomi Group of Newspapers. I bridge SQL/Python analytics, Excel modeling, and stakeholder requirements into clear business decisions.",
+    "B.Sc. Computer Science graduate, now pursuing M.Sc. Data Science. In 6 months at Janmabhoomi Group, I turned stakeholder requirements into digital portals and workflows. Seeking entry-level Data Analyst or Business Analyst roles using SQL, Excel, Python and Power BI.",
   location: "Mumbai, Maharashtra, India · Open to Remote",
   email: "sansritidubey49@gmail.com",
   phone: "+91 9321786622",
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "Excel Records Analyzed", value: "1,000" },
     { label: "BSc CS CGPA", value: "9.4" },
-    { label: "Industry Experience", value: "6+ Mo" },
+    { label: "FY BSc CS Rank", value: "3rd" },
+    { label: "Industry Experience", value: "6 Mo" },
     { label: "MSc Data Science", value: "2028" },
   ],
 };
@@ -21,7 +21,7 @@ export const methodology = [
     step: "01",
     title: "Requirements & KPIs",
     role: "Business Analysis",
-    desc: "Translate stakeholder goals into BRD/FRD specs, user stories, process flows, and measurable KPIs.",
+    desc: "Translate stakeholder goals into clear requirements, process flows, and measurable KPIs.",
   },
   {
     step: "02",
@@ -39,7 +39,7 @@ export const methodology = [
     step: "04",
     title: "BI & Decision Support",
     role: "Visualization",
-    desc: "Deliver interactive dashboards with slicers and clear, data-backed recommendations.",
+    desc: "Deliver interactive dashboards with slicers and data-backed recommendations.",
   },
 ];
 
@@ -49,7 +49,7 @@ export const experience = [
     company: "Janmabhoomi Group of Newspapers",
     period: "6 Months · 2026",
     location: "Mumbai, India",
-    badge: "BA / Data Impact",
+    badge: "BA / Data Focus",
     bullets: [
       "Gathered and translated editorial, event, and internal operational requirements into structured company web portals and digital workflows.",
       "Designed multi-category content, directory, and fulfillment data schemas to standardize intake validation and improve internal tracking.",
@@ -94,10 +94,10 @@ export const skillGroups = [
   {
     title: "Data & BI Tools",
     items: [
-      "MySQL (CTEs, Window Functions)",
+      "Excel (Pivot Tables, Slicers, Formulas)",
+      "MySQL",
       "Power BI",
       "Tableau",
-      "Advanced Excel (Pivot Tables, XLOOKUP, Power Query)",
     ],
   },
   {
@@ -105,27 +105,22 @@ export const skillGroups = [
     items: [
       "Python",
       "Pandas & NumPy",
-      "Exploratory Data Analysis (EDA)",
-      "Data Cleaning & Validation",
-      "ML Fundamentals",
+      "Data Cleaning & EDA",
     ],
   },
   {
     title: "Business Analysis",
     items: [
-      "BRD / FRD Documentation",
-      "User Stories & UAT",
-      "KPI & Metric Design",
-      "Gap Analysis",
-      "Process Mapping",
+      "Requirements Gathering",
+      "Workflow Mapping",
+      "Stakeholder Coordination",
+      "UAT & Reporting",
     ],
   },
   {
-    title: "Technical & Automation Stack",
+    title: "Supporting Web & Git",
     items: [
-      "HTML5 / CSS3 / TypeScript",
-      "React & Tailwind CSS",
-      "REST APIs & JSON",
+      "HTML / CSS",
       "Git & GitHub",
     ],
   },
@@ -139,9 +134,9 @@ export const projects = [
     status: "Verified Workbook",
     badge: "Excel Analytics · 1,000 Customer Records",
     summary:
-      "Cleaned 1,026 raw customer records to 1,000 unique rows and built 3 Pivot Tables + an interactive Excel dashboard analyzing income, age brackets, and commute purchase drivers.",
+      "Middle-aged buyers (31–55) converted at 54.0% vs. the 48.1% overall purchase rate across 1,000 cleaned customer records (481 buyers). Built 3 Pivot Tables and an interactive Excel dashboard with slicers.",
     metric:
-      "48.1% overall purchase rate (481/1,000); Middle Age drove 80.7% of all sales",
+      "54.0% Middle Age conversion vs. 48.1% overall (481/1,000); 2–5 Mi peaked at 58.6%",
     tags: ["Excel", "Pivot Tables", "Data Cleaning", "Slicers"],
     github: "https://github.com/Sansriti12/bike_sales_excel-dashboard",
     dashboardPdf: "/bike-sales-dashboard.pdf",
@@ -158,12 +153,12 @@ export const projects = [
     methodology:
       "Removed 26 duplicates in Working sheet, standardized categorical labels, engineered Age Brackets via a blank-safe IF formula, and linked 3 Pivot Tables to an interactive dashboard with Marital Status, Region, and Education slicers.",
     insights: [
-      "Middle-aged customers (31–55) accounted for 388 of 481 total bike purchases (80.7% of buyers, 54.0% conversion).",
-      "Buyers averaged $57,963 income vs. $54,875 for non-buyers (Male buyers avg $60,124; Female buyers avg $55,774).",
-      "0–1 Miles led in volume (200 buyers, 54.6% conversion) and 2–5 Miles peaked in conversion (58.6%), while 1–2 Miles converted at 45.6% (below the 48.1% average) and 10+ Miles dropped to 29.7%.",
+      "What I found: Middle-aged customers (31–55) converted at 54.0% (388 of 481 buyers) vs. 48.1% overall, and short commutes converted highest (0–1 Mi at 54.6%, 2–5 Mi at 58.6%, while 1–2 Mi was 45.6% and 10+ Mi dropped to 29.7%).",
+      "What I changed: Removed 26 duplicate rows (1,026 → 1,000), standardized M/S, F/M, and 10+ Miles labels, and added an Age Brackets IF column plus 3 Pivot Tables with Region, Marital Status, and Education slicers.",
+      "What happened: Produced a clean, filterable Excel dashboard that isolates buyer income ($57,963 buyers vs. $54,875 non-buyers) and high-converting segments, intended to guide marketing spend toward 0–1 and 2–5 mile middle-aged commuters.",
     ],
     recommendation:
-      "Focus targeted marketing campaigns specifically on the 0–1 Miles (54.6% conversion) and 2–5 Miles (58.6% conversion) commute groups, as well as middle-aged buyers (31–55, 54.0% conversion).",
+      "Focus targeted campaigns on the 0–1 Miles (54.6% conversion) and 2–5 Miles (58.6% conversion) commute groups and middle-aged buyers (31–55, 54.0% conversion), while deprioritizing 10+ mile commuters (29.7%).",
     snippetTitle: "Blank-Safe Excel Formula & Actual Pivot Table Output",
     snippet: `=IF(OR(ISBLANK(L2),NOT(ISNUMBER(L2))),"Invalid",IF(L2>55,"Old Age",IF(L2>=31,"Middle Age","Under 31")))
 
@@ -186,5 +181,29 @@ Pivot Table Summary (1,000 Unique Customers):
       { stage: "5-10 Mi", score: 39.6 },
       { stage: "10+ Mi", score: 29.7 },
     ],
+  },
+];
+
+export const otherProjects = [
+  {
+    title: "Karmigo",
+    type: "College Project · Flutter & FastAPI",
+    desc: "Service marketplace connecting users with local workers, including worker verification and admin management.",
+    github: "https://github.com/Sansriti12/karmigo",
+    live: "https://karmigo-karmigofrontend-pho4h8lvm.vercel.app",
+  },
+  {
+    title: "VPLY Centre — Telephone Diary",
+    type: "College Project · HTML/CSS/JS",
+    desc: "Searchable business contact and location directory built for the plywood and laminates industry.",
+    github: "https://github.com/Sansriti12/vply-new",
+    live: "https://dhruvparmar17.github.io/vply-centre-new/",
+  },
+  {
+    title: "SQL, Python & NumPy Practice",
+    type: "Analytics Practice Repos",
+    desc: "Foundational repositories covering MySQL queries, Python scripting, and NumPy array operations.",
+    github: "https://github.com/Sansriti12/SQL-practice",
+    live: "https://github.com/Sansriti12/python-practice",
   },
 ];

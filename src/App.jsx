@@ -24,6 +24,7 @@ import {
   education,
   skillGroups,
   projects,
+  otherProjects,
 } from "./data/portfolioData";
 import ProjectModal from "./components/ProjectModal";
 import ResumeModal from "./components/ResumeModal";
@@ -64,11 +65,11 @@ export default function App() {
           </a>
 
           <nav className="hidden sm:flex items-center gap-6 text-xs sm:text-sm text-[var(--text-muted)]">
-            <a href="#methodology" className="hover:text-[var(--text)] transition-colors">
-              Process
-            </a>
             <a href="#projects" className="hover:text-[var(--text)] transition-colors">
               Projects
+            </a>
+            <a href="#methodology" className="hover:text-[var(--text)] transition-colors">
+              Process
             </a>
             <a href="#experience" className="hover:text-[var(--text)] transition-colors">
               Experience
@@ -184,38 +185,9 @@ export default function App() {
               ))}
             </div>
             <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
-              <span className="text-[var(--text-muted)]">Primary Stack</span>
-              <span className="font-mono text-[var(--accent)]">MySQL · Python · Power BI · Excel</span>
+              <span className="text-[var(--text-muted)]">Target Stack</span>
+              <span className="font-mono text-[var(--accent)]">SQL · Excel · Python · Power BI</span>
             </div>
-          </div>
-        </section>
-
-        {/* Analytical Methodology */}
-        <section id="methodology" className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[var(--accent)]" />
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight">
-              Analytical &amp; Delivery Workflow
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {methodology.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    STEP {item.step}
-                  </span>
-                  <span className="text-xs text-[var(--text-muted)]">{item.role}</span>
-                </div>
-                <h3 className="text-sm font-semibold">{item.title}</h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -271,7 +243,7 @@ export default function App() {
                     Impact: <span className="text-[var(--text-muted)]">{project.metric}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 3).map((tag) => (
+                    {project.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
                         className="font-mono text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
@@ -282,6 +254,84 @@ export default function App() {
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+
+          {/* Smaller Other Projects Section */}
+          <div className="pt-4 space-y-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)] font-mono">
+              Other Projects &amp; College Work
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {otherProjects.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="font-mono text-xs text-[var(--accent)]">
+                      {item.type}
+                    </div>
+                    <div className="text-sm font-semibold mt-0.5">{item.title}</div>
+                    <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 text-xs font-medium pt-1">
+                    {item.github && (
+                      <a
+                        href={item.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent)]"
+                      >
+                        <GitHubIcon className="w-3.5 h-3.5" />
+                        GitHub
+                      </a>
+                    )}
+                    {item.live && (
+                      <a
+                        href={item.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+                      >
+                        Live / Repo
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Analytical Methodology (Below Projects) */}
+        <section id="methodology" className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[var(--accent)]" />
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+              Analytical &amp; Delivery Workflow
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {methodology.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                    STEP {item.step}
+                  </span>
+                  <span className="text-xs text-[var(--text-muted)]">{item.role}</span>
+                </div>
+                <h3 className="text-sm font-semibold">{item.title}</h3>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
             ))}
           </div>
         </section>
