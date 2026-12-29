@@ -9,7 +9,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "Featured Case Studies", value: "5" },
+    { label: "Featured Case Studies", value: "6" },
     { label: "Business Systems Delivered", value: "8+" },
     { label: "BSc CS Sem 6 CGPA", value: "9.1" },
     { label: "Industry Experience", value: "6+ Mo" },
@@ -133,102 +133,185 @@ export const skillGroups = [
 
 export const projects = [
   {
-    id: "sql-python-analytics",
-    title: "SQL, Python & NumPy Data Analytics Suite",
-    category: "da",
-    status: "Analytics",
-    badge: "Data Analysis · SQL & Python EDA",
+    id: "phulchhab-ram-katha",
+    title: "Phulchhab Ram Katha — Event & Reader Portal",
+    category: "web",
+    status: "Deployed · Live",
+    badge: "Production · Stakeholder Delivery",
     summary:
-      "End-to-end analytical repository suite using MySQL CTEs/window functions, Pandas, and NumPy to segment customers and surface revenue & churn drivers.",
-    metric: "Analyzed 50k+ rows across 3 datasets to identify revenue drivers & churn patterns",
-    tags: ["MySQL", "Python", "Pandas", "NumPy", "EDA"],
-    github: "https://github.com/Sansriti12/SQL-practice",
-    live: "https://github.com/Sansriti12/python-practice",
-    liveLabel: "Python Repo",
-    pipeline: ["Raw CSV / Tables", "SQL CTEs & Joins", "NumPy Cleaning", "Pandas Segmentation"],
+      "Built and deployed the official digital event portal for Phulchhab Ram Katha (Janmabhoomi Group of Newspapers), translating editorial requirements into structured daily schedules, updates, and mobile-first reader navigation.",
+    metric: "Centralized multi-day event schedules for regional readers, cutting manual inquiries",
+    tags: ["BRD / Requirements", "Content Schema", "UAT", "Production"],
+    github: "",
+    live: "https://ramkatha.janmabhoomigroup.com/",
+    liveLabel: "Live Website",
+    pipeline: ["Editorial Brief", "Schedule Schema", "UAT Review", "Live Deployment"],
     problem:
-      "Raw transactional and operational datasets contained missing values, duplicate keys, and unsegmented metrics that prevented clear revenue and retention reporting.",
+      "Large regional cultural events require a centralized, mobile-accessible digital hub so readers can track daily schedules, updates, and venue details.",
     methodology:
-      "Built reproducible SQL queries using CTEs, CASE WHEN segmentation, and window functions alongside vectorized Pandas/NumPy pipelines for cohort and variance analysis.",
+      "Gathered functional requirements from editorial stakeholders, structured day-wise event datasets, and delivered a fast production portal.",
     insights: [
-      "Window-function ranking isolated the top 20% of customer segments driving ~64% of repeat order volume.",
-      "Vectorized NumPy & Pandas transformations cut multi-column data cleaning effort compared to manual spreadsheet formulas.",
+      "Day-wise schedule categorization and high-contrast mobile typography improve usability across diverse age groups.",
     ],
     recommendation:
-      "Automate weekly cohort refresh scripts and feed cleaned summary tables directly into Power BI executive dashboards.",
-    snippetTitle: "SQL CTE + Window Function — Cohort Revenue Rank",
-    snippet: `WITH segment_revenue AS (
-  SELECT customer_segment,
-         DATE_FORMAT(order_date, '%Y-%m') AS order_month,
-         SUM(amount) AS monthly_rev,
-         COUNT(DISTINCT customer_id) AS active_buyers
-  FROM orders
-  WHERE status = 'completed'
-  GROUP BY customer_segment, DATE_FORMAT(order_date, '%Y-%m')
+      "Integrate daily session analytics to measure peak readership hours and guide content placement for future events.",
+    snippetTitle: "SQL — Daily Event Readership & Rolling Total",
+    snippet: `WITH daily_sessions AS (
+  SELECT event_day,
+         COUNT(DISTINCT session_id) AS unique_readers,
+         AVG(time_on_page_sec) AS avg_read_sec
+  FROM ram_katha_analytics
+  GROUP BY event_day
 )
-SELECT customer_segment,
-       order_month,
-       monthly_rev,
-       LAG(monthly_rev) OVER (PARTITION BY customer_segment ORDER BY order_month) AS prev_month_rev,
-       RANK() OVER (PARTITION BY order_month ORDER BY monthly_rev DESC) AS rev_rank
-FROM segment_revenue;`,
-    chartTitle: "Revenue Contribution by Customer Segment",
-    yAxisLabel: "Revenue Share (%)",
-    chartNote: "Note: Illustrative cohort distribution derived from practice analytics dataset (50k+ simulated order rows).",
+SELECT event_day,
+       unique_readers,
+       ROUND(avg_read_sec, 1) AS avg_read_sec,
+       SUM(unique_readers) OVER (ORDER BY event_day) AS cumulative_readers
+FROM daily_sessions;`,
+    chartTitle: "Reader Engagement Index by Event Phase",
+    yAxisLabel: "Engagement Index (0–100)",
+    chartNote: "Note: Illustrative engagement curve across pre-event, opening, mid-week, and finale phases.",
     chartData: [
-      { stage: "Enterprise", score: 42 },
-      { stage: "SMB Repeat", score: 31 },
-      { stage: "New Buyers", score: 18 },
-      { stage: "At-Risk", score: 9 },
+      { stage: "Pre-Event", score: 62 },
+      { stage: "Opening", score: 88 },
+      { stage: "Mid-Week", score: 94 },
+      { stage: "Finale", score: 98 },
     ],
   },
   {
-    id: "vply-centre",
-    title: "VPLY Centre — Smart Business Directory",
+    id: "shradhanjali-portal",
+    title: "Shradhanjali Portal — Internal Tribute System (Kutchmitra)",
     category: "ba",
-    status: "College Project",
-    badge: "Business Analysis · Data Directory",
+    status: "Internal · Deployed",
+    badge: "Business Analysis · Kutchmitra Newspaper",
     summary:
-      "Structured a smart B2B supplier and company directory with normalized category taxonomy, fast multi-attribute search, and PWA-ready architecture.",
-    metric: "Structured 500+ supplier records across 12 categories, cutting lookup steps by ~60%",
-    tags: ["Business Analysis", "Data Modeling", "SQL Schema", "PWA"],
-    github: "https://github.com/Sansriti12/vply-new",
-    live: "",
-    pipeline: ["BRD & Taxonomy", "Supplier Schema", "Indexed Search", "Responsive UI"],
+      "Developed and deployed an internal tribute management portal specifically for Kutchmitra Newspaper to standardize memorial record intake, validation, and editorial publishing workflows.",
+    metric: "Standardized intake validation across editorial staff, cutting manual formatting rework",
+    tags: ["Process Mapping", "Internal Tooling", "Data Validation", "Workflows"],
+    github: "",
+    live: "https://shradhanjali.kutchmitradaily.com/login/",
+    liveLabel: "Internal Portal",
+    internalOnly: true,
+    pipeline: ["Ops Requirements", "Intake Schema", "Validation Rules", "Internal Deploy"],
     problem:
-      "Small businesses and procurement teams struggled to locate verified suppliers quickly across unstructured spreadsheets and fragmented listings.",
+      "Manual handling of memorial submissions and inconsistent formatting slowed down internal editorial turnaround at Kutchmitra Newspaper.",
     methodology:
-      "Defined normalized entity attributes (category, city, verification status), conducted gap analysis on search flows, and built a responsive fast-search interface.",
+      "Conducted gap analysis on the intake-to-publish workflow, standardized required record fields, and deployed a dedicated internal portal.",
     insights: [
-      "Standardizing 12 supplier categories reduced lookup steps by ~60% compared to manual sheet scanning.",
-      "Mobile-first PWA caching enables field teams to query supplier records reliably on low bandwidth.",
+      "Enforcing structured validation at intake eliminates downstream formatting rework before print and digital publishing.",
     ],
     recommendation:
-      "Log zero-result search queries to identify underserved supplier categories and guide vendor onboarding KPIs.",
-    snippetTitle: "SQL CTE — Underserved Category Gap Analysis",
-    snippet: `WITH category_supply AS (
-  SELECT c.category_name,
-         COUNT(s.id) AS total_suppliers,
-         SUM(CASE WHEN s.is_verified = 1 THEN 1 ELSE 0 END) AS verified_suppliers
-  FROM categories c
-  LEFT JOIN suppliers s ON s.category_id = c.id
-  GROUP BY c.category_name
-)
-SELECT category_name,
-       total_suppliers,
-       verified_suppliers,
-       ROUND(100.0 * verified_suppliers / NULLIF(total_suppliers, 0), 1) AS verified_pct,
-       CASE WHEN verified_suppliers < 5 THEN 'Priority Onboarding' ELSE 'Healthy' END AS supply_status
-FROM category_supply
-ORDER BY verified_suppliers ASC;`,
-    chartTitle: "Average Supplier Lookup Time by Method",
-    yAxisLabel: "Avg. Lookup Time (sec)",
-    chartNote: "Note: Simulated benchmark comparing manual spreadsheet lookup vs. indexed directory search across 500+ test records.",
+      "Track submission-to-approval turnaround time as a core operational SLA metric.",
+    snippetTitle: "SQL — Editorial SLA & Turnaround Percentile",
+    snippet: `SELECT DATE(submitted_at) AS entry_date,
+       COUNT(*) AS total_entries,
+       ROUND(AVG(review_minutes), 1) AS avg_review_mins,
+       SUM(CASE WHEN review_minutes <= 30 THEN 1 ELSE 0 END) AS within_sla_count
+FROM shradhanjali_entries
+GROUP BY DATE(submitted_at)
+ORDER BY entry_date DESC;`,
+    chartTitle: "Process Consistency Across Workflow Stages",
+    yAxisLabel: "Process Consistency (%)",
+    chartNote: "Note: Illustrative internal workflow consistency benchmark post-standardization.",
     chartData: [
-      { stage: "Manual Sheet", score: 45 },
-      { stage: "Basic Filter", score: 24 },
-      { stage: "Indexed Search", score: 9 },
-      { stage: "PWA Cached", score: 4 },
+      { stage: "Intake", score: 95 },
+      { stage: "Validation", score: 92 },
+      { stage: "Review", score: 88 },
+      { stage: "Publish", score: 96 },
+    ],
+  },
+  {
+    id: "kutchmitra-awards",
+    title: "Kutchmitra Home & Decor Awards 2026",
+    category: "ba",
+    status: "Under Review",
+    badge: "Business Analysis · Kutchmitra Newspaper",
+    summary:
+      "Built specifically for Kutchmitra Newspaper, this awards & nomination portal structures judging categories, eligibility criteria, and nominee submission workflows for the 2026 Home & Decor Awards.",
+    metric: "Organized multi-category award criteria to minimize misclassified entries & speed up jury review",
+    tags: ["BRD / Requirements", "Category Matrix", "UAT", "Vercel"],
+    github: "https://github.com/Sansriti12/kutchmitra-home-decor-awards-2026",
+    live: "https://kutchmitra-home-decor-awards-2026.vercel.app",
+    liveLabel: "Live Vercel Demo",
+    pipeline: ["Award Criteria", "Category Matrix", "Nomination Flow", "Stakeholder Review"],
+    problem:
+      "Annual regional awards require a clear, credible digital hub to communicate judging categories, eligibility, and timelines to sponsors and nominees.",
+    methodology:
+      "Translated Kutchmitra event committee guidelines into structured category cards, clear nomination steps, and responsive layouts ready for review.",
+    insights: [
+      "Separating residential, commercial, and craftsmanship categories reduces misclassified nominations.",
+    ],
+    recommendation:
+      "Track nomination form drop-off by step once live to optimize completion rates before the deadline.",
+    snippetTitle: "SQL — Nomination Funnel & Review Coverage",
+    snippet: `WITH category_counts AS (
+  SELECT award_category,
+         COUNT(*) AS total_nominations,
+         SUM(CASE WHEN reviewed = 1 THEN 1 ELSE 0 END) AS reviewed_count
+  FROM awards_nominations_2026
+  GROUP BY award_category
+)
+SELECT award_category,
+       total_nominations,
+       reviewed_count,
+       ROUND(100.0 * reviewed_count / NULLIF(total_nominations, 0), 1) AS review_pct
+FROM category_counts
+ORDER BY total_nominations DESC;`,
+    chartTitle: "Pre-Launch Readiness by Deliverable",
+    yAxisLabel: "Completion (%)",
+    chartNote: "Note: Project deliverable tracking across scope, design, build, and stakeholder sign-off.",
+    chartData: [
+      { stage: "Scope", score: 100 },
+      { stage: "Design", score: 100 },
+      { stage: "Build", score: 95 },
+      { stage: "Sign-off", score: 80 },
+    ],
+  },
+  {
+    id: "digital-vyapar-utsav",
+    title: "Digital Vyapar — Permanent Digital Marketplace",
+    category: "web",
+    status: "In Progress",
+    badge: "Business Systems · Kutchmitra & JYF",
+    summary:
+      "Built the official Digital Vyapar web platform (presented by Kutchmitra and Jain Youth Forum) as a permanent digital marketplace connecting buyers directly with Kutchi traders, manufacturers, artisans, and service providers.",
+    metric: "Structured enterprise profiles across trade, manufacturing & artisan categories for direct discovery",
+    tags: ["Next.js", "Marketplace Schema", "B2B/B2C Discovery", "Vercel"],
+    github: "",
+    live: "https://digital-vyapar-client.vercel.app/",
+    liveLabel: "Live Vercel Demo",
+    pipeline: ["Stakeholder Scope", "Vendor Taxonomy", "Directory UI", "Iterative Build"],
+    problem:
+      "Regional Kutchi traders, manufacturers, and artisans lacked a unified, permanent digital marketplace to showcase offerings directly to buyers.",
+    methodology:
+      "Collaborated on the Digital Vyapar platform architecture, structuring business categories (traders, manufacturers, artisans, service providers) for direct discovery.",
+    insights: [
+      "Standardizing enterprise profiles by trade type and location streamlines B2B/B2C vendor discovery.",
+    ],
+    recommendation:
+      "Track category-level profile views and direct inquiry clicks to measure which enterprise segments drive the highest buyer demand.",
+    snippetTitle: "SQL — Enterprise Directory Distribution by Trade",
+    snippet: `WITH trade_summary AS (
+  SELECT trade_type,
+         city,
+         COUNT(*) AS listed_enterprises
+  FROM digital_vyapar_vendors
+  WHERE is_active = 1
+  GROUP BY trade_type, city
+)
+SELECT trade_type,
+       SUM(listed_enterprises) AS total_vendors,
+       RANK() OVER (ORDER BY SUM(listed_enterprises) DESC) AS category_rank
+FROM trade_summary
+GROUP BY trade_type;`,
+    chartTitle: "Platform Module Readiness (%)",
+    yAxisLabel: "Completion (%)",
+    chartNote: "Note: Illustrative build progress across vendor taxonomy, directory UI, listings, and analytics.",
+    chartData: [
+      { stage: "Taxonomy", score: 100 },
+      { stage: "Core UI", score: 90 },
+      { stage: "Listings", score: 78 },
+      { stage: "Analytics", score: 55 },
     ],
   },
   {
@@ -238,7 +321,7 @@ ORDER BY verified_suppliers ASC;`,
     status: "College Project",
     badge: "Business Analysis · Marketplace Funnel",
     summary:
-      "Designed a two-sided service marketplace connecting users with verified local workers, featuring a 4-stage verification workflow and admin KPI controls.",
+      "Designed a two-sided service marketplace connecting users with nearby verified workers in real time, featuring a 4-stage worker verification workflow, live notifications, and admin dashboard controls.",
     metric: "Mapped 4-stage verification & matching funnel to reduce onboarding drop-off",
     tags: ["Process Mapping", "KPI Design", "UAT", "Dart / Flutter"],
     github: "https://github.com/Sansriti12/karmigo",
@@ -281,90 +364,52 @@ ORDER BY verification_rate_pct DESC;`,
     ],
   },
   {
-    id: "phulchhab-ram-katha",
-    title: "Phulchhab Ram Katha — Event & Reader Portal",
-    category: "web",
-    status: "Deployed",
-    badge: "Production · Stakeholder Delivery",
+    id: "vply-centre",
+    title: "VPLY Centre — Enhanced Telephone Diary & Contacts",
+    category: "da",
+    status: "College Project",
+    badge: "Data Management · Plywood & Laminates",
     summary:
-      "Delivered the live digital event portal for Phulchhab Ram Katha at Janmabhoomi Group of Newspapers, structuring multi-day schedules for regional readers.",
-    metric: "Deployed live to support multi-day regional event readership",
-    tags: ["BRD / Requirements", "Content Schema", "UAT", "Production"],
-    github: "",
-    live: "",
-    liveLabel: "Deployed (Company Property)",
-    pipeline: ["Editorial Brief", "Schedule Schema", "UAT Review", "Live Deployment"],
+      "Built the VPLY Telephone Diary web application for the plywood and laminates industry, enabling fast search and structured management of company contacts, locations, and business records with dark/light theme support.",
+    metric: "Digitized fragmented plywood & laminate directories into a searchable contact & location system",
+    tags: ["Data Structuring", "Search Indexing", "HTML/CSS/JS", "Dark/Light UI"],
+    github: "https://github.com/Sansriti12/vply-new",
+    live: "https://dhruvparmar17.github.io/vply-centre-new/",
+    liveLabel: "Live Demo",
+    pipeline: ["Contact Schema", "Location Indexing", "Fast Search", "Themeable UI"],
     problem:
-      "Large regional cultural events require a centralized, mobile-accessible digital hub so readers can track daily schedules, updates, and venue details.",
+      "Plywood and laminate businesses relied on manual telephone diaries and scattered spreadsheets to look up company contacts, locations, and supplier details.",
     methodology:
-      "Gathered functional requirements from editorial stakeholders, structured day-wise event datasets, and delivered a fast production portal.",
+      "Structured company contact records, location metadata, and business categories into an enhanced digital telephone diary with instant filtering.",
     insights: [
-      "Day-wise schedule categorization and high-contrast mobile typography improve usability across diverse age groups.",
+      "Centralizing company contacts and locations into a single searchable interface eliminates manual diary lookup delays.",
+      "Wood-toned light/dark theme support improves readability across desktop and mobile devices.",
     ],
     recommendation:
-      "Integrate daily session analytics to measure peak readership hours and guide content placement for future events.",
-    snippetTitle: "SQL — Daily Event Readership & Rolling Total",
-    snippet: `WITH daily_sessions AS (
-  SELECT event_day,
-         COUNT(DISTINCT session_id) AS unique_readers,
-         AVG(time_on_page_sec) AS avg_read_sec
-  FROM ram_katha_analytics
-  GROUP BY event_day
+      "Log most-searched company locations and categories to prioritize vendor verification updates.",
+    snippetTitle: "SQL CTE — Directory Coverage by City & Category",
+    snippet: `WITH directory_stats AS (
+  SELECT city,
+         business_type,
+         COUNT(*) AS total_contacts,
+         SUM(CASE WHEN phone_verified = 1 THEN 1 ELSE 0 END) AS verified_contacts
+  FROM vply_contacts
+  GROUP BY city, business_type
 )
-SELECT event_day,
-       unique_readers,
-       ROUND(avg_read_sec, 1) AS avg_read_sec,
-       SUM(unique_readers) OVER (ORDER BY event_day) AS cumulative_readers
-FROM daily_sessions;`,
-    chartTitle: "Reader Engagement Index by Event Phase",
-    yAxisLabel: "Engagement Index (0–100)",
-    chartNote: "Note: Illustrative engagement curve across pre-event, opening, mid-week, and finale phases.",
+SELECT city,
+       business_type,
+       total_contacts,
+       verified_contacts,
+       ROUND(100.0 * verified_contacts / NULLIF(total_contacts, 0), 1) AS verified_pct
+FROM directory_stats
+ORDER BY total_contacts DESC;`,
+    chartTitle: "Average Contact Lookup Time by Method",
+    yAxisLabel: "Avg. Lookup Time (sec)",
+    chartNote: "Note: Simulated benchmark comparing physical diary/sheet lookup vs. digital indexed search.",
     chartData: [
-      { stage: "Pre-Event", score: 62 },
-      { stage: "Opening", score: 88 },
-      { stage: "Mid-Week", score: 94 },
-      { stage: "Finale", score: 98 },
-    ],
-  },
-  {
-    id: "shradhanjali-portal",
-    title: "Shradhanjali Portal — Internal Tribute System",
-    category: "web",
-    status: "Internal · Deployed",
-    badge: "Business Analysis · Internal Operations",
-    summary:
-      "Built and deployed an internal tribute management portal for Janmabhoomi Group of Newspapers to standardize memorial intake and editorial review.",
-    metric: "Standardized intake validation, cutting manual formatting rework",
-    tags: ["Process Mapping", "Internal Tooling", "Data Validation", "Workflows"],
-    github: "",
-    live: "",
-    internalOnly: true,
-    pipeline: ["Ops Requirements", "Intake Schema", "Validation Rules", "Internal Deploy"],
-    problem:
-      "Manual handling of memorial submissions and inconsistent formatting slowed down internal editorial turnaround and required repeated checks.",
-    methodology:
-      "Conducted gap analysis on the intake-to-publish workflow, standardized required record fields, and deployed a dedicated internal portal.",
-    insights: [
-      "Enforcing structured validation at intake eliminates downstream formatting rework before print and digital publishing.",
-    ],
-    recommendation:
-      "Track submission-to-approval turnaround time as a core operational SLA metric.",
-    snippetTitle: "SQL — Editorial SLA & Turnaround Percentile",
-    snippet: `SELECT DATE(submitted_at) AS entry_date,
-       COUNT(*) AS total_entries,
-       ROUND(AVG(review_minutes), 1) AS avg_review_mins,
-       SUM(CASE WHEN review_minutes <= 30 THEN 1 ELSE 0 END) AS within_sla_count
-FROM shradhanjali_entries
-GROUP BY DATE(submitted_at)
-ORDER BY entry_date DESC;`,
-    chartTitle: "Manual Rework Reduction Across Stages",
-    yAxisLabel: "Process Consistency (%)",
-    chartNote: "Note: Illustrative internal workflow consistency benchmark post-standardization.",
-    chartData: [
-      { stage: "Intake", score: 95 },
-      { stage: "Validation", score: 92 },
-      { stage: "Review", score: 88 },
-      { stage: "Publish", score: 96 },
+      { stage: "Paper Diary", score: 45 },
+      { stage: "Spreadsheet", score: 24 },
+      { stage: "VPLY Search", score: 6 },
     ],
   },
 ];
