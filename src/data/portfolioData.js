@@ -9,7 +9,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "Featured Case Studies", value: "6" },
+    { label: "Featured Case Studies", value: "7" },
     { label: "Business Systems Delivered", value: "8+" },
     { label: "BSc CS Sem 6 CGPA", value: "9.1" },
     { label: "Industry Experience", value: "6+ Mo" },
@@ -132,6 +132,47 @@ export const skillGroups = [
 ];
 
 export const projects = [
+  {
+    id: "bike-sales-excel",
+    title: "Bike Sales Data Analysis — Interactive Excel Dashboard",
+    category: "da",
+    status: "Data Analytics",
+    badge: "Excel · Pivot Tables & Slicers",
+    summary:
+      "Cleaned 1,026 raw customer records to 1,000 unique rows and built 3 Pivot Tables + an interactive Excel dashboard analyzing income, age, and commute purchase drivers.",
+    metric: "48.1% overall purchase rate (481/1,000); Middle Age drove 80.7% of all sales",
+    tags: ["Excel", "Pivot Tables", "Data Cleaning", "Slicers"],
+    github: "https://github.com/Sansriti12/bike_sales_excel-dashboard",
+    live: "",
+    pipeline: ["1,026 Raw Rows", "Deduplicate (1,000)", "IF Age Brackets", "3 Pivots & Slicers"],
+    problem:
+      "Raw bike buyer records contained 26 duplicate entries and inconsistent shorthand labels (M/S, F/M, 10+ Miles), making demographic and commute-based segmentation unreliable.",
+    methodology:
+      "Removed 26 duplicates in Working sheet, standardized categorical labels, engineered Age Brackets via nested IF formulas, and linked 3 Pivot Tables to an interactive dashboard with Marital Status, Region, and Education slicers.",
+    insights: [
+      "Middle-aged customers (31–55) accounted for 388 of 481 total bike purchases (80.7% of buyers, 54.0% conversion).",
+      "Buyers averaged $57,963 income vs. $54,875 for non-buyers (Male buyers avg $60,124; Female buyers avg $55,774).",
+      "Short commutes converted best: 0–1 Miles led in volume (200 buyers, 54.6%) and 2–5 Miles peaked in conversion (58.6%), dropping to 29.7% beyond 10 miles.",
+    ],
+    recommendation:
+      "Focus targeted marketing campaigns on middle-aged commuters within 0–5 miles and test bundled commuter accessories for higher-income segments.",
+    snippetTitle: "Excel Formula — Age Bracket Feature Engineering",
+    snippet: `=IF(L2>55,"Old Age",IF(L2>=31,"Middle Age",IF(L2<31,"Adolescent","Invalid")))
+
+-- Summary from Pivot Table (1,000 unique customers):
+-- Overall Buyers: 481 (48.1%) | Non-Buyers: 519 (51.9%)
+-- Avg Buyer Income: $57,963 (Male: $60,124 | Female: $55,774)`,
+    chartTitle: "Bike Purchase Conversion by Commute Distance",
+    yAxisLabel: "Purchase Rate (%)",
+    chartNote: "Measured directly from the Bike Sales Excel workbook (1,000 cleaned customer records, 481 buyers).",
+    chartData: [
+      { stage: "0-1 Mi", score: 55 },
+      { stage: "1-2 Mi", score: 46 },
+      { stage: "2-5 Mi", score: 59 },
+      { stage: "5-10 Mi", score: 40 },
+      { stage: "10+ Mi", score: 30 },
+    ],
+  },
   {
     id: "phulchhab-ram-katha",
     title: "Phulchhab Ram Katha — Event & Reader Portal",
