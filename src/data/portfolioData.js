@@ -2,17 +2,17 @@ export const profile = {
   name: "Sansriti Dubey",
   headline: "Data & Business Analyst | MSc Data Science Candidate",
   subheadline:
-    "B.Sc. Computer Science graduate (9.1 CGPA) & M.Sc. Data Science candidate with 6 months of industry experience at Janmabhoomi Group of Newspapers. I bridge SQL/Python analytics, Excel modeling, and stakeholder requirements into clear business decisions.",
+    "B.Sc. Computer Science graduate (9.4 CGPA) & M.Sc. Data Science candidate with 6 months of industry experience at Janmabhoomi Group of Newspapers. I bridge SQL/Python analytics, Excel modeling, and stakeholder requirements into clear business decisions.",
   location: "Mumbai, Maharashtra, India · Open to Remote",
   email: "sansritidubey49@gmail.com",
   phone: "+91 9321786622",
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "Excel Records Analyzed", value: "1,000+" },
-    { label: "Business Systems Delivered", value: "8+" },
-    { label: "BSc CS Sem 6 CGPA", value: "9.1" },
+    { label: "Excel Records Analyzed", value: "1,000" },
+    { label: "BSc CS CGPA", value: "9.4" },
     { label: "Industry Experience", value: "6+ Mo" },
+    { label: "MSc Data Science", value: "2028" },
   ],
 };
 
@@ -51,10 +51,10 @@ export const experience = [
     location: "Mumbai, India",
     badge: "BA / Data Impact",
     bullets: [
-      "Gathered and translated editorial, event, and internal operational requirements into 8+ structured business portals and digital workflows.",
+      "Gathered and translated editorial, event, and internal operational requirements into structured company web portals and digital workflows.",
       "Designed multi-category content, directory, and fulfillment data schemas to standardize intake validation and improve internal tracking.",
       "Partnered with cross-functional stakeholders to conduct UAT, refine user journeys, and resolve data-display edge cases prior to release.",
-      "Accelerated dashboard and portal prototyping cycles by ~40%, reducing stakeholder feedback turnaround time.",
+      "Streamlined dashboard and portal prototyping cycles, reducing stakeholder feedback turnaround time.",
     ],
   },
   {
@@ -64,9 +64,9 @@ export const experience = [
     location: "Mumbai, India",
     badge: "Operations & KPIs",
     bullets: [
-      "Managed structured student & attendance records for 150+ students with 99%+ data accuracy, reducing manual reporting follow-ups by ~30%.",
+      "Managed structured student records, attendance logs, and operational documentation to support accurate daily reporting.",
       "Coordinated scheduling, operational documentation, and weekly status reporting across staff, parents, and management stakeholders.",
-      "Standardized daily administrative tracking templates to eliminate duplicate data entry and improve turnaround.",
+      "Standardized daily administrative tracking templates to eliminate duplicate data entry and reduce manual follow-ups.",
     ],
   },
 ];
@@ -84,7 +84,7 @@ export const education = [
     degree: "B.Sc. in Computer Science",
     institution: "R.D. & S.H. National College & S.W.A. Science College, Mumbai",
     period: "2023 – April 2026",
-    status: "Completed · CGPA 9.1",
+    status: "Completed · 9.4 CGPA",
     highlights:
       "Secured 3rd Rank in First Year B.Sc. CS. Core coursework in DBMS, MySQL, Python, OOP, and Web Technologies.",
   },

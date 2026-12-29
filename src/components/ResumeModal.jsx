@@ -141,7 +141,7 @@ export default function ResumeModal({ open, onClose }) {
           <div className="flex items-center gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--text-muted)]">
             <Award className="w-4 h-4 text-[var(--success)] shrink-0" />
             <span>
-              <strong className="text-[var(--text)]">Achievement:</strong> Secured 3rd Rank in First Year of B.Sc. Computer Science (Sem 6 CGPA: 9.1).
+              <strong className="text-[var(--text)]">Achievement:</strong> Secured 3rd Rank in First Year of B.Sc. Computer Science (9.4 CGPA).
             </span>
           </div>
         </div>

@@ -366,7 +366,7 @@ export default function App() {
                   <span className="font-semibold text-[var(--text)] block mb-0.5">
                     Academic Achievement
                   </span>
-                  Secured 3rd Rank in First Year of B.Sc. Computer Science · 9.1 CGPA (Sem 6).
+                  Secured 3rd Rank in First Year of B.Sc. Computer Science · 9.4 CGPA.
                 </div>
               </div>
             </div>
