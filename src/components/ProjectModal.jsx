@@ -177,6 +177,16 @@ export default function ProjectModal({ project, onClose }) {
         <div className="p-5 space-y-4">
           {activeTab === "case-study" && (
             <div className="space-y-4 text-sm">
+              {project.metric && (
+                <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
+                    Outcome
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[var(--text)]">
+                    {project.metric}
+                  </p>
+                </div>
+              )}
               <div>
                 <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
                   1. Business Problem

@@ -131,7 +131,7 @@ export const projects = [
     id: "bike-sales-excel",
     title: "Bike Sales Data Analysis — Interactive Excel Dashboard",
     category: "da",
-    status: "Live",
+    status: "Excel project",
     badge: "Excel Analytics · 1,000 Customer Records",
     summary:
       "Middle-aged buyers (31–55) converted at 54.0% vs. the 48.1% overall purchase rate across 1,000 cleaned customer records (481 buyers). Built 3 Pivot Tables and an interactive Excel dashboard with slicers.",
@@ -196,12 +196,7 @@ Pivot Table Summary (1,000 Unique Customers):
     github: "",
     live: "",
     internalOnly: true,
-    cardImage: "/screenshots/shradhanjali-dashboard.png",
     screenshots: [
-      {
-        src: "/screenshots/shradhanjali-dashboard.png",
-        caption: "Management Overview Dashboard — tracking 340 active records, delivery issues, and missing contacts",
-      },
       {
         src: "/screenshots/shradhanjali-import-wizard.png",
         caption: "6-Step Excel/CSV Import Wizard — upload, column mapping, validation, dry run, and confirmation",
@@ -281,11 +276,10 @@ Pivot Table Summary (1,000 Unique Customers):
     summary:
       "Awards and nomination portal for architects and firms in Kutch featuring 16 award categories, eligibility rules, a 6-step selection process, 5 jury criteria, and applicant registration/login.",
     metric:
-      "Under review; live Vercel preview deployed with 16 categories & 3-category limit",
-    tags: ["Requirements", "Backend & DB", "Business Rules", "Vercel"],
+      "Under review; structured 16 categories with 3-category nomination limit",
+    tags: ["Requirements", "Backend & DB", "Business Rules"],
     github: "https://github.com/Sansriti12/kutchmitra-home-decor-awards-2026",
-    live: "https://kutchmitra-home-decor-awards-2026.vercel.app",
-    liveLabel: "Live Vercel Preview",
+    live: "",
     pipelineLabel: "SELECTION FLOW",
     pipeline: [
       "Eligibility Check",
@@ -301,7 +295,7 @@ Pivot Table Summary (1,000 Unique Customers):
     insights: [
       "What it includes: 16 award categories with descriptions, eligibility rules and a six-step selection process, five jury evaluation criteria and jury profiles, and registration and applicant login pages.",
       "Key business rules: Each applicant can nominate in up to 3 categories. Projects must be in Kutch district and completed between 2024 and 2026.",
-      "Status: Under review with a live Vercel preview.",
+      "Status: Under review before public launch.",
     ],
     recommendation:
       "Finalize stakeholder sign-off to open public nominations and track category-level submission counts.",
@@ -315,11 +309,10 @@ Pivot Table Summary (1,000 Unique Customers):
     summary:
       "A bilingual (English and Gujarati) platform designed to help buyers discover Kutchi artisans, traders, manufacturers, and service providers, and contact them on WhatsApp.",
     metric:
-      "In development; live Vercel preview connecting buyers with Kutchi businesses via WhatsApp",
-    tags: ["Bilingual EN/GU", "Vendor Categories", "Backend", "Vercel"],
+      "In development; bilingual EN/GU vendor discovery with direct WhatsApp contact",
+    tags: ["Bilingual EN/GU", "Vendor Categories", "Backend"],
     github: "",
-    live: "https://digital-vyapar-client.vercel.app/",
-    liveLabel: "Live Vercel Demo",
+    live: "",
     pipelineLabel: "DISCOVERY FLOW",
     pipeline: [
       "Browse Categories",

@@ -11,15 +11,14 @@ import {
   Code2,
   Copy,
   Check,
-  Award,
   Phone,
-  Layers,
   FileText,
+  Menu,
+  X,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./components/BrandIcons";
 import {
   profile,
-  methodology,
   experience,
   education,
   skillGroups,
@@ -32,6 +31,7 @@ import ResumeModal from "./components/ResumeModal";
 export default function App() {
   const [theme, setTheme] = useState("dark");
   const [activeSection, setActiveSection] = useState("projects");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -41,7 +41,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const sectionIds = ["projects", "methodology", "experience", "skills", "contact"];
+    const sectionIds = ["projects", "experience", "skills", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -83,7 +83,6 @@ export default function App() {
           <nav className="hidden sm:flex items-center gap-6 text-sm text-[var(--text-muted)]">
             {[
               { id: "projects", label: "Projects" },
-              { id: "methodology", label: "Process" },
               { id: "experience", label: "Experience" },
               { id: "skills", label: "Skills" },
               { id: "contact", label: "Contact" },
@@ -116,8 +115,40 @@ export default function App() {
             >
               Hire Me
             </a>
+            <button
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              className="sm:hidden p-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="sm:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex flex-col gap-2 text-sm">
+            {[
+              { id: "projects", label: "Projects" },
+              { id: "experience", label: "Experience" },
+              { id: "skills", label: "Skills" },
+              { id: "contact", label: "Contact" },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`py-1.5 px-2 rounded-md transition-colors ${
+                  activeSection === item.id
+                    ? "text-[var(--accent)] font-semibold bg-[var(--accent-soft)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20 print:hidden">
@@ -183,11 +214,10 @@ export default function App() {
 
           {/* Candidate Snapshot Card */}
           <div className="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <div className="border-b border-[var(--border)] pb-3">
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                 Candidate Snapshot
               </span>
-              <span className="font-mono text-xs text-[var(--success)]">READY_TO_HIRE</span>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {profile.stats.map((stat) => (
@@ -252,29 +282,26 @@ export default function App() {
                     <h3 className="text-lg font-semibold group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-3">
                       {project.summary}
                     </p>
                   </div>
 
-                  {(project.dashboardImage || project.cardImage) && (
-                    <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+                  {project.dashboardImage && (
+                    <div className="rounded-lg border border-[var(--border)] bg-white h-44 overflow-hidden relative">
                       <img
-                        src={project.dashboardImage || project.cardImage}
-                        alt={`${project.title} Preview`}
-                        className="w-full h-44 sm:h-52 object-contain mx-auto"
+                        src={project.dashboardImage}
+                        alt={`${project.title} Chart Preview`}
+                        className="w-full h-full object-cover object-[42%_26%] scale-125"
                       />
                     </div>
                   )}
                 </div>
 
                 <div className="mt-auto space-y-3 pt-3 border-t border-[var(--border)]">
-                  <div className="font-mono text-xs sm:text-sm text-[var(--text)] leading-snug">
-                    Outcome: <span className="text-[var(--text-muted)]">{project.metric}</span>
-                  </div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 4).map((tag) => (
+                      {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
                           className="font-mono text-xs px-2.5 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
@@ -342,35 +369,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Analytical Methodology (Below Projects) */}
-        <section id="methodology" className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[var(--accent)]" />
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight">
-              Analytical &amp; Delivery Workflow
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {methodology.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    STEP {item.step}
-                  </span>
-                  <span className="text-xs text-[var(--text-muted)]">{item.role}</span>
-                </div>
-                <h3 className="text-sm font-semibold">{item.title}</h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Experience & Education */}
         <section id="experience" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Work Experience */}
@@ -378,7 +376,7 @@ export default function App() {
             <div className="flex items-center gap-2 border-b border-[var(--border)] pb-3">
               <Briefcase className="w-5 h-5 text-[var(--accent)]" />
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                Work at Janmabhoomi &amp; Experience
+                Experience
               </h2>
             </div>
 
@@ -445,15 +443,6 @@ export default function App() {
                 </div>
               ))}
 
-              <div className="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] flex items-start gap-3">
-                <Award className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5" />
-                <div className="text-xs text-[var(--text-muted)]">
-                  <span className="font-semibold text-[var(--text)] block mb-0.5">
-                    Academic Achievement
-                  </span>
-                  Secured 3rd Rank in First Year of B.Sc. Computer Science · 9.4 CGPA.
-                </div>
-              </div>
             </div>
           </div>
         </section>
