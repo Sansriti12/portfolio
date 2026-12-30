@@ -11,6 +11,7 @@ import {
   Download,
   LayoutDashboard,
   Images,
+  ZoomIn,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandIcons";
 import {
@@ -26,21 +27,26 @@ import {
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState("case-study");
   const [selectedShot, setSelectedShot] = useState(0);
+  const [zoomedImg, setZoomedImg] = useState(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setActiveTab("case-study");
     setSelectedShot(0);
+    setZoomedImg(null);
     setCopied(false);
   }, [project]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        if (zoomedImg) setZoomedImg(null);
+        else onClose();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, zoomedImg]);
 
   if (!project) return null;
 
@@ -251,12 +257,23 @@ export default function ProjectModal({ project, onClose }) {
                       }}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "var(--surface)",
-                        borderColor: "var(--border-strong)",
-                        borderRadius: "8px",
-                        fontSize: "12px",
-                        color: "var(--text)",
+                      content={({ active, payload, label }) => {
+                        if (!active || !payload?.length) return null;
+                        const row = payload[0].payload;
+                        return (
+                          <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text)] shadow-lg">
+                            <span className="font-semibold">{label}:</span>{" "}
+                            <span className="font-mono text-[var(--accent)]">
+                              {row.score}%
+                            </span>
+                            {row.detail && (
+                              <span className="text-[var(--text-muted)]">
+                                {" "}
+                                ({row.detail})
+                              </span>
+                            )}
+                          </div>
+                        );
                       }}
                     />
                     <Bar
@@ -292,12 +309,24 @@ export default function ProjectModal({ project, onClose }) {
                   Open Full Image
                 </a>
               </div>
-              <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+              <div
+                onClick={() =>
+                  setZoomedImg({
+                    src: project.dashboardImage,
+                    alt: `${project.title} Dashboard`,
+                  })
+                }
+                className="group relative cursor-zoom-in rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden"
+              >
                 <img
                   src={project.dashboardImage}
                   alt={`${project.title} Dashboard`}
                   className="w-full h-auto max-h-96 object-contain mx-auto"
                 />
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-slate-900/80 px-2 py-1 text-xs text-white opacity-90 group-hover:opacity-100">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  Click to zoom
+                </span>
               </div>
             </div>
           )}
@@ -312,12 +341,24 @@ export default function ProjectModal({ project, onClose }) {
                   {selectedShot + 1} / {project.screenshots.length}
                 </span>
               </div>
-              <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+              <div
+                onClick={() =>
+                  setZoomedImg({
+                    src: project.screenshots[selectedShot]?.src,
+                    alt: project.screenshots[selectedShot]?.caption,
+                  })
+                }
+                className="group relative cursor-zoom-in rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden"
+              >
                 <img
                   src={project.screenshots[selectedShot]?.src}
                   alt={project.screenshots[selectedShot]?.caption}
                   className="w-full h-auto max-h-80 object-contain mx-auto"
                 />
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-slate-900/80 px-2 py-1 text-xs text-white opacity-90 group-hover:opacity-100">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  Click to zoom
+                </span>
               </div>
               <div className="grid grid-cols-5 gap-2">
                 {project.screenshots.map((shot, idx) => (
@@ -430,6 +471,36 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Image Zoom Lightbox */}
+      {zoomedImg && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+          onClick={(e) => {
+            e.stopPropagation();
+            setZoomedImg(null);
+          }}
+        >
+          <div
+            className="relative max-w-6xl w-full max-h-[92vh] flex flex-col items-center gap-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setZoomedImg(null)}
+              aria-label="Close zoomed image"
+              className="self-end inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border-strong)] text-xs text-[var(--text)] hover:border-[var(--accent)]"
+            >
+              <X className="w-4 h-4" />
+              Close (Esc)
+            </button>
+            <img
+              src={zoomedImg.src}
+              alt={zoomedImg.alt}
+              className="max-h-[84vh] w-auto max-w-full rounded-lg bg-white p-1.5 object-contain shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

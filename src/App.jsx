@@ -31,7 +31,7 @@ import ResumeModal from "./components/ResumeModal";
 
 export default function App() {
   const [theme, setTheme] = useState("dark");
-  const [filter, setFilter] = useState("all");
+  const [activeSection, setActiveSection] = useState("projects");
   const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -40,10 +40,26 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  const filteredProjects =
-    filter === "all"
-      ? projects
-      : projects.filter((p) => p.category === filter);
+  useEffect(() => {
+    const sectionIds = ["projects", "methodology", "experience", "skills", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px" }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const filteredProjects = projects;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(profile.email);
@@ -64,22 +80,26 @@ export default function App() {
             </span>
           </a>
 
-          <nav className="hidden sm:flex items-center gap-6 text-xs sm:text-sm text-[var(--text-muted)]">
-            <a href="#projects" className="hover:text-[var(--text)] transition-colors">
-              Projects
-            </a>
-            <a href="#methodology" className="hover:text-[var(--text)] transition-colors">
-              Process
-            </a>
-            <a href="#experience" className="hover:text-[var(--text)] transition-colors">
-              Experience
-            </a>
-            <a href="#skills" className="hover:text-[var(--text)] transition-colors">
-              Skills
-            </a>
-            <a href="#contact" className="hover:text-[var(--text)] transition-colors">
-              Contact
-            </a>
+          <nav className="hidden sm:flex items-center gap-6 text-sm text-[var(--text-muted)]">
+            {[
+              { id: "projects", label: "Projects" },
+              { id: "methodology", label: "Process" },
+              { id: "experience", label: "Experience" },
+              { id: "skills", label: "Skills" },
+              { id: "contact", label: "Contact" },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`transition-colors ${
+                  activeSection === item.id
+                    ? "text-[var(--accent)] font-semibold"
+                    : "hover:text-[var(--text)]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -100,7 +120,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 print:hidden">
+      <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20 print:hidden">
         {/* Hero Section */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-5">
@@ -121,7 +141,7 @@ export default function App() {
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+            <p className="text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
               {profile.subheadline}
             </p>
 
@@ -193,13 +213,13 @@ export default function App() {
 
         {/* Featured Projects */}
         <section id="projects" className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
                 Featured Projects
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-                Click any card to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Requirements, Visitor Flow, or Excel Dashboard</span>.
+              <p className="text-sm sm:text-base text-[var(--text-muted)] mt-1">
+                Select any project to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Requirements, Visitor Flow, or Excel Dashboard</span>.
               </p>
             </div>
           </div>
@@ -207,32 +227,32 @@ export default function App() {
           <div
             className={
               filteredProjects.length === 1
-                ? "grid grid-cols-1 max-w-3xl gap-4"
-                : "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+                ? "grid grid-cols-1 max-w-3xl gap-5"
+                : "grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch"
             }
           >
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="cursor-pointer group h-full rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] p-5 flex flex-col gap-4 transition-all"
+                className="cursor-pointer group h-full rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-lg p-5 sm:p-6 flex flex-col gap-4 transition-all duration-200"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-medium">
                       {project.status}
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                   </div>
 
                   <div>
-                    <div className="text-xs text-[var(--text-muted)] mb-1">
+                    <div className="text-xs sm:text-sm text-[var(--text-muted)] mb-1">
                       {project.badge}
                     </div>
-                    <h3 className="text-base font-semibold group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="text-lg font-semibold group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2 leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
@@ -249,18 +269,23 @@ export default function App() {
                 </div>
 
                 <div className="mt-auto space-y-3 pt-3 border-t border-[var(--border)]">
-                  <div className="font-mono text-xs text-[var(--text)] leading-snug">
-                    Impact: <span className="text-[var(--text-muted)]">{project.metric}</span>
+                  <div className="font-mono text-xs sm:text-sm text-[var(--text)] leading-snug">
+                    Outcome: <span className="text-[var(--text-muted)]">{project.metric}</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 4).map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-xs px-2.5 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium text-[var(--accent)] group-hover:underline">
+                      View case study →
+                    </span>
                   </div>
                 </div>
               </article>
@@ -268,22 +293,22 @@ export default function App() {
           </div>
 
           {/* Smaller Other Projects Section */}
-          <div className="pt-4 space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)] font-mono">
+          <div className="pt-8 space-y-4">
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight border-b border-[var(--border)] pb-3">
               Other Projects &amp; College Work
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {otherProjects.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 flex flex-col justify-between gap-3"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="font-mono text-xs text-[var(--accent)]">
                       {item.type}
                     </div>
-                    <div className="text-sm font-semibold mt-0.5">{item.title}</div>
-                    <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                    <div className="text-base font-semibold mt-1">{item.title}</div>
+                    <p className="text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -350,10 +375,10 @@ export default function App() {
         <section id="experience" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Work Experience */}
           <div className="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-6">
-            <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-[var(--accent)]" />
-              <h2 className="text-lg sm:text-xl font-bold tracking-tight">
-                Experience
+            <div className="flex items-center gap-2 border-b border-[var(--border)] pb-3">
+              <Briefcase className="w-5 h-5 text-[var(--accent)]" />
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                Work at Janmabhoomi &amp; Experience
               </h2>
             </div>
 
@@ -379,7 +404,7 @@ export default function App() {
                       {exp.badge}
                     </span>
                   </div>
-                  <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-[var(--text-muted)] pt-1">
+                  <ul className="list-disc pl-4 space-y-2 text-sm sm:text-base text-[var(--text-muted)] pt-1 leading-relaxed">
                     {exp.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}

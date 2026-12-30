@@ -131,7 +131,7 @@ export const projects = [
     id: "bike-sales-excel",
     title: "Bike Sales Data Analysis — Interactive Excel Dashboard",
     category: "da",
-    status: "Verified Workbook",
+    status: "Live",
     badge: "Excel Analytics · 1,000 Customer Records",
     summary:
       "Middle-aged buyers (31–55) converted at 54.0% vs. the 48.1% overall purchase rate across 1,000 cleaned customer records (481 buyers). Built 3 Pivot Tables and an interactive Excel dashboard with slicers.",
@@ -175,18 +175,18 @@ Pivot Table Summary (1,000 Unique Customers):
     chartNote:
       "Measured directly from the Bike Sales Excel workbook (1,000 cleaned customer records, 481 buyers).",
     chartData: [
-      { stage: "0-1 Mi", score: 54.6 },
-      { stage: "1-2 Mi", score: 45.6 },
-      { stage: "2-5 Mi", score: 58.6 },
-      { stage: "5-10 Mi", score: 39.6 },
-      { stage: "10+ Mi", score: 29.7 },
+      { stage: "0-1 Mi", score: 54.6, detail: "200 of 366" },
+      { stage: "1-2 Mi", score: 45.6, detail: "77 of 169" },
+      { stage: "2-5 Mi", score: 58.6, detail: "95 of 162" },
+      { stage: "5-10 Mi", score: 39.6, detail: "76 of 192" },
+      { stage: "10+ Mi", score: 29.7, detail: "33 of 111" },
     ],
   },
   {
     id: "shradhanjali-portal",
     title: "Shradhanjali — Death Notice Registry & Anniversary Reminder Portal",
     category: "ba",
-    status: "In Use Internally",
+    status: "Internal",
     badge: "Kutchmitra Staff · Main BA Case Study",
     summary:
       "Internal staff portal for Kutchmitra to register death notices and family contacts, import Excel/CSV records with validation and duplicate detection, and schedule anniversary reminders 5–8 days in advance.",
@@ -242,7 +242,7 @@ Pivot Table Summary (1,000 Unique Customers):
     id: "phulchhab-ram-katha",
     title: "Phulchhab Ram Katha, Rajkot — Official Event Website",
     category: "ba",
-    status: "Deployed · Live",
+    status: "Live",
     badge: "Janmabhoomi Group of Newspapers · Bilingual Event Portal",
     summary:
       "Bilingual (English and Gujarati) official event website for Phulchhab Ram Katha, Rajkot—providing visitors with dates, timings, venue, directions, event details, gallery, and media coverage.",
@@ -276,7 +276,7 @@ Pivot Table Summary (1,000 Unique Customers):
     id: "kutchmitra-awards",
     title: "Kutchmitra Home & Decor Awards 2026 — Nomination Portal",
     category: "ba",
-    status: "In Progress · Under Review",
+    status: "In development",
     badge: "Janmabhoomi Group · Kutchmitra",
     summary:
       "Awards and nomination portal for architects and firms in Kutch featuring 16 award categories, eligibility rules, a 6-step selection process, 5 jury criteria, and applicant registration/login.",
@@ -310,7 +310,7 @@ Pivot Table Summary (1,000 Unique Customers):
     id: "digital-vyapar",
     title: "Digital Vyapar — Digital Marketplace for Kutchi Businesses",
     category: "ba",
-    status: "In Progress · Live",
+    status: "In development",
     badge: "Kutchmitra & Jain Youth Forum · Bilingual",
     summary:
       "A bilingual (English and Gujarati) platform designed to help buyers discover Kutchi artisans, traders, manufacturers, and service providers, and contact them on WhatsApp.",
