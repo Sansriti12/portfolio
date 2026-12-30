@@ -139,7 +139,7 @@ export const projects = [
       "54.0% Middle Age conversion vs. 48.1% overall (481/1,000); 2–5 Mi peaked at 58.6%",
     tags: ["Excel", "Pivot Tables", "Data Cleaning", "Slicers"],
     github: "https://github.com/Sansriti12/bike_sales_excel-dashboard",
-    dashboardPdf: "/bike-sales-dashboard.pdf",
+    dashboardImage: "https://raw.githubusercontent.com/Sansriti12/bike_sales_excel-dashboard/main/Dashboard.png",
     workbookUrl: "/bike-sales-workbook.xlsx",
     codeTabLabel: "Excel Formulas & Output",
     pipeline: [

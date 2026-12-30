@@ -236,6 +236,16 @@ export default function App() {
                       {project.summary}
                     </p>
                   </div>
+
+                  {project.dashboardImage && (
+                    <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+                      <img
+                        src={project.dashboardImage}
+                        alt={`${project.title} Preview`}
+                        className="w-full h-48 sm:h-60 object-contain mx-auto"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-auto space-y-3 pt-3 border-t border-[var(--border)]">

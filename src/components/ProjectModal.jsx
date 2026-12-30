@@ -130,7 +130,7 @@ export default function ProjectModal({ project, onClose }) {
             <Terminal className="w-3.5 h-3.5" />
             {project.codeTabLabel || "Formulas & Output"}
           </button>
-          {project.dashboardPdf && (
+          {project.dashboardImage && (
             <button
               onClick={() => setActiveTab("dashboard")}
               className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
@@ -254,40 +254,29 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          {activeTab === "dashboard" && project.dashboardPdf && (
+          {activeTab === "dashboard" && project.dashboardImage && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-mono text-[var(--text-muted)]">
-                  Actual Excel Dashboard Export (Page 1)
+                  Actual Excel Dashboard Screenshot
                 </span>
                 <a
-                  href={project.dashboardPdf}
+                  href={project.dashboardImage}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  Open Full PDF
+                  Open Full Image
                 </a>
               </div>
-              <object
-                data={`${project.dashboardPdf}#page=1&view=FitH&toolbar=0&navpanes=0`}
-                type="application/pdf"
-                className="w-full h-80 rounded-lg border border-[var(--border)] bg-white"
-              >
-                <div className="p-6 text-center text-xs text-[var(--text-muted)]">
-                  PDF preview unavailable in this browser.{" "}
-                  <a
-                    href={project.dashboardPdf}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--accent)] underline"
-                  >
-                    Click here to view the Excel Dashboard PDF
-                  </a>
-                  .
-                </div>
-              </object>
+              <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+                <img
+                  src={project.dashboardImage}
+                  alt={`${project.title} Dashboard`}
+                  className="w-full h-auto max-h-96 object-contain mx-auto"
+                />
+              </div>
             </div>
           )}
 
@@ -355,15 +344,15 @@ export default function ProjectModal({ project, onClose }) {
                 Excel (.xlsx)
               </a>
             )}
-            {project.dashboardPdf && (
+            {project.dashboardImage && (
               <a
-                href={project.dashboardPdf}
+                href={project.dashboardImage}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                Dashboard PDF
+                View Dashboard
               </a>
             )}
           </div>
