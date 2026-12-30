@@ -80,9 +80,11 @@ export default function ProjectModal({ project, onClose }) {
           </button>
         </div>
 
-        {/* Pipeline Strip */}
+        {/* Pipeline / Visitor Flow Strip */}
         <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] flex flex-wrap items-center gap-2 text-xs font-mono">
-          <span className="text-[var(--text-muted)] mr-1">PIPELINE:</span>
+          <span className="text-[var(--text-muted)] mr-1">
+            {project.pipelineLabel || "PIPELINE"}:
+          </span>
           {project.pipeline.map((step, idx) => (
             <React.Fragment key={step}>
               <span className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)]">
@@ -96,7 +98,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Tabs */}
-        <div className="px-5 pt-3 flex items-center gap-2 border-b border-[var(--border)]">
+        <div className="px-5 pt-3 flex items-center gap-2 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap">
           <button
             onClick={() => setActiveTab("case-study")}
             className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
@@ -108,28 +110,32 @@ export default function ProjectModal({ project, onClose }) {
             <FileText className="w-3.5 h-3.5" />
             BA / DA Case Study
           </button>
-          <button
-            onClick={() => setActiveTab("metrics")}
-            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-              activeTab === "metrics"
-                ? "border-[var(--accent)] text-[var(--accent)]"
-                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            Visual Metrics
-          </button>
-          <button
-            onClick={() => setActiveTab("code")}
-            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-              activeTab === "code"
-                ? "border-[var(--accent)] text-[var(--accent)]"
-                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            {project.codeTabLabel || "Formulas & Output"}
-          </button>
+          {project.chartData && (
+            <button
+              onClick={() => setActiveTab("metrics")}
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                activeTab === "metrics"
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              Visual Metrics
+            </button>
+          )}
+          {project.snippet && (
+            <button
+              onClick={() => setActiveTab("code")}
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                activeTab === "code"
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              <Terminal className="w-3.5 h-3.5" />
+              {project.codeTabLabel || "Formulas & Output"}
+            </button>
+          )}
           {project.dashboardImage && (
             <button
               onClick={() => setActiveTab("dashboard")}
@@ -342,6 +348,17 @@ export default function ProjectModal({ project, onClose }) {
               >
                 <Download className="w-3.5 h-3.5" />
                 Excel (.xlsx)
+              </a>
+            )}
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                {project.liveLabel || "Visit Live Website"}
               </a>
             )}
             {project.dashboardImage && (

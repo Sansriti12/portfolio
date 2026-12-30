@@ -182,6 +182,40 @@ Pivot Table Summary (1,000 Unique Customers):
       { stage: "10+ Mi", score: 29.7 },
     ],
   },
+  {
+    id: "phulchhab-ram-katha",
+    title: "Phulchhab Ram Katha, Rajkot — Official Event Website",
+    category: "ba",
+    status: "Deployed · Live",
+    badge: "Janmabhoomi Group of Newspapers · Bilingual Event Portal",
+    summary:
+      "Bilingual (English and Gujarati) official event website for Phulchhab Ram Katha, Rajkot—providing visitors with dates, timings, venue, directions, event details, gallery, and media coverage.",
+    metric:
+      "Deployed live on company domain with bilingual English & Gujarati visitor navigation",
+    tags: ["Requirements", "Bilingual UX", "Visitor Flow", "Production"],
+    github: "",
+    live: "https://ramkatha.janmabhoomigroup.com/",
+    liveLabel: "Visit Live Website",
+    pipelineLabel: "VISITOR FLOW",
+    pipeline: [
+      "Home",
+      "Event Details",
+      "Plan Your Visit",
+      "Venue & Directions",
+      "Gallery & Media",
+    ],
+    problem:
+      "Visitors needed one central place for dates, timings, venue, directions, event details, and updates.",
+    methodology:
+      "I handled the design and backend using Google Antigravity for AI-assisted development, and worked with the Phulchhab team to define event pages, bilingual (English and Gujarati) content, and visitor planning information.",
+    insights: [
+      "What I built: A bilingual (English and Gujarati) website with event information, visit planning, a gallery, and media coverage, deployed on the company's domain.",
+      "Testing: Checked desktop and mobile views, navigation links, and English/Gujarati language switching across sections before deployment.",
+      "Visitor flow: Structured the site around Home → Plan Your Visit → Venue & Directions so attendees can find practical details quickly.",
+    ],
+    recommendation:
+      "Maintain updated event schedules and venue notices across both English and Gujarati pages throughout the event.",
+  },
 ];
 
 export const otherProjects = [

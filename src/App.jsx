@@ -196,10 +196,10 @@ export default function App() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                Featured Data Analytics Case Study
+                Featured Projects
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-                Click the card to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Visual Metrics, Excel Formulas, and Actual Dashboard</span>.
+                Click any card to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Requirements, Visitor Flow, or Excel Dashboard</span>.
               </p>
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function App() {
             className={
               filteredProjects.length === 1
                 ? "grid grid-cols-1 max-w-3xl gap-4"
-                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
+                : "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
             }
           >
             {filteredProjects.map((project) => (
