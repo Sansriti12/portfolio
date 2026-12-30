@@ -230,6 +230,29 @@ Pivot Table Summary (1,000 Unique Customers):
     github: "",
     live: "",
     internalOnly: true,
+    cardImage: "/screenshots/shradhanjali-dashboard.png",
+    screenshots: [
+      {
+        src: "/screenshots/shradhanjali-dashboard.png",
+        caption: "Management Overview Dashboard — tracking 340 active records, delivery issues, and missing contacts",
+      },
+      {
+        src: "/screenshots/shradhanjali-import-wizard.png",
+        caption: "6-Step Excel/CSV Import Wizard — upload, column mapping, validation, dry run, and confirmation",
+      },
+      {
+        src: "/screenshots/shradhanjali-data-quality.png",
+        caption: "Canonical Data Quality Audit — auditing missing WhatsApp/mobile/email, zero-heir, and multi-heir records",
+      },
+      {
+        src: "/screenshots/shradhanjali-reminder-settings.png",
+        caption: "Anniversary Reminder Lead Time — configurable 5–8 day scheduling window",
+      },
+      {
+        src: "/screenshots/shradhanjali-automated-reminders.png",
+        caption: "Automated Anniversary Reminders — active/pause operational control",
+      },
+    ],
     pipelineLabel: "WORKFLOW",
     pipeline: [
       "Register or Import",

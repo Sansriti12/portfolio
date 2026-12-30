@@ -10,6 +10,7 @@ import {
   FileText,
   Download,
   LayoutDashboard,
+  Images,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandIcons";
 import {
@@ -24,10 +25,12 @@ import {
 
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState("case-study");
+  const [selectedShot, setSelectedShot] = useState(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setActiveTab("case-study");
+    setSelectedShot(0);
     setCopied(false);
   }, [project]);
 
@@ -147,6 +150,19 @@ export default function ProjectModal({ project, onClose }) {
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
               Excel Dashboard
+            </button>
+          )}
+          {project.screenshots && project.screenshots.length > 0 && (
+            <button
+              onClick={() => setActiveTab("screenshots")}
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                activeTab === "screenshots"
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              <Images className="w-3.5 h-3.5" />
+              Screenshots ({project.screenshots.length})
             </button>
           )}
         </div>
@@ -282,6 +298,45 @@ export default function ProjectModal({ project, onClose }) {
                   alt={`${project.title} Dashboard`}
                   className="w-full h-auto max-h-96 object-contain mx-auto"
                 />
+              </div>
+            </div>
+          )}
+
+          {activeTab === "screenshots" && project.screenshots && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
+                  {project.screenshots[selectedShot]?.caption}
+                </span>
+                <span className="text-xs font-mono text-[var(--accent)]">
+                  {selectedShot + 1} / {project.screenshots.length}
+                </span>
+              </div>
+              <div className="rounded-lg border border-[var(--border)] bg-white p-2 overflow-hidden">
+                <img
+                  src={project.screenshots[selectedShot]?.src}
+                  alt={project.screenshots[selectedShot]?.caption}
+                  className="w-full h-auto max-h-80 object-contain mx-auto"
+                />
+              </div>
+              <div className="grid grid-cols-5 gap-2">
+                {project.screenshots.map((shot, idx) => (
+                  <button
+                    key={shot.src}
+                    onClick={() => setSelectedShot(idx)}
+                    className={`rounded-md border overflow-hidden bg-white p-0.5 transition-all ${
+                      selectedShot === idx
+                        ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/40"
+                        : "border-[var(--border)] opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.caption}
+                      className="w-full h-12 object-cover rounded-xs"
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           )}
