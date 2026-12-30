@@ -249,6 +249,40 @@ Pivot Table Summary (1,000 Unique Customers):
     recommendation:
       "Complete WhatsApp provider setup to automate reminder delivery and track missing contacts and opt-outs directly in staff reports.",
   },
+  {
+    id: "kutchmitra-awards",
+    title: "Kutchmitra Home & Decor Awards 2026 — Nomination Portal",
+    category: "ba",
+    status: "Under Review · Live",
+    badge: "Janmabhoomi Group · Kutchmitra",
+    summary:
+      "Awards and nomination portal for architects and firms in Kutch featuring 16 award categories, eligibility rules, a 6-step selection process, 5 jury criteria, and applicant registration/login.",
+    metric:
+      "Under review; live Vercel preview deployed with 16 categories & 3-category limit",
+    tags: ["Requirements", "Backend & DB", "Business Rules", "Vercel"],
+    github: "https://github.com/Sansriti12/kutchmitra-home-decor-awards-2026",
+    live: "https://kutchmitra-home-decor-awards-2026.vercel.app",
+    liveLabel: "Live Vercel Preview",
+    pipelineLabel: "SELECTION FLOW",
+    pipeline: [
+      "Eligibility Check",
+      "Up to 3 Categories",
+      "Register & Login",
+      "Submit Nomination",
+      "Jury Evaluation",
+    ],
+    problem:
+      "Architects and firms in Kutch need one place to check eligibility, choose categories, and submit nominations.",
+    methodology:
+      "Coordinated with the Kutchmitra team for requirements, and designed and wrote the backend and database using Google Antigravity for AI-assisted development.",
+    insights: [
+      "What it includes: 16 award categories with descriptions, eligibility rules and a six-step selection process, five jury evaluation criteria and jury profiles, and registration and applicant login pages.",
+      "Key business rules: Each applicant can nominate in up to 3 categories. Projects must be in Kutch district and completed between 2024 and 2026.",
+      "Status: Under review with a live Vercel preview.",
+    ],
+    recommendation:
+      "Finalize stakeholder sign-off to open public nominations and track category-level submission counts.",
+  },
 ];
 
 export const otherProjects = [
