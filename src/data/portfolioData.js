@@ -216,6 +216,39 @@ Pivot Table Summary (1,000 Unique Customers):
     recommendation:
       "Maintain updated event schedules and venue notices across both English and Gujarati pages throughout the event.",
   },
+  {
+    id: "shradhanjali-portal",
+    title: "Shradhanjali — Death Notice Registry & Anniversary Reminder Portal",
+    category: "ba",
+    status: "In Use Internally",
+    badge: "Kutchmitra Staff · Internal System",
+    summary:
+      "Internal staff portal for Kutchmitra to register death notices and family contacts, import Excel/CSV records with validation and duplicate detection, and schedule anniversary reminders 5–8 days in advance.",
+    metric:
+      "In use internally; WhatsApp delivery is awaiting provider setup",
+    tags: ["Requirements", "CSV/Excel Import", "Validation", "Workflows"],
+    github: "",
+    live: "",
+    internalOnly: true,
+    pipelineLabel: "WORKFLOW",
+    pipeline: [
+      "Register or Import",
+      "Validate",
+      "Schedule Reminder",
+      "Track Delivery",
+      "Follow Up",
+    ],
+    problem:
+      "Earlier, Kutchmitra staff tracked daily obituary notices and anniversary follow-ups manually.",
+    methodology:
+      "Handled design and backend with AI assistance using Google Antigravity, building role-based staff access and Excel/CSV import with column mapping, validation, and duplicate detection.",
+    insights: [
+      "Key features: Role-based staff access, Excel/CSV import (column mapping, validation, duplicate detection), reminder scheduling 5–8 days before each anniversary, tracking of missing contacts and opt-outs, and reports & activity logs.",
+      "Status: In use internally by Kutchmitra staff. WhatsApp delivery is awaiting provider setup.",
+    ],
+    recommendation:
+      "Complete WhatsApp provider setup to automate reminder delivery and track missing contacts and opt-outs directly in staff reports.",
+  },
 ];
 
 export const otherProjects = [
