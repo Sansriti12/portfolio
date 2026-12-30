@@ -183,45 +183,11 @@ Pivot Table Summary (1,000 Unique Customers):
     ],
   },
   {
-    id: "phulchhab-ram-katha",
-    title: "Phulchhab Ram Katha, Rajkot — Official Event Website",
-    category: "ba",
-    status: "Deployed · Live",
-    badge: "Janmabhoomi Group of Newspapers · Bilingual Event Portal",
-    summary:
-      "Bilingual (English and Gujarati) official event website for Phulchhab Ram Katha, Rajkot—providing visitors with dates, timings, venue, directions, event details, gallery, and media coverage.",
-    metric:
-      "Deployed live on company domain with bilingual English & Gujarati visitor navigation",
-    tags: ["Requirements", "Bilingual UX", "Visitor Flow", "Production"],
-    github: "",
-    live: "https://ramkatha.janmabhoomigroup.com/",
-    liveLabel: "Visit Live Website",
-    pipelineLabel: "VISITOR FLOW",
-    pipeline: [
-      "Home",
-      "Event Details",
-      "Plan Your Visit",
-      "Venue & Directions",
-      "Gallery & Media",
-    ],
-    problem:
-      "Visitors needed one central place for dates, timings, venue, directions, event details, and updates.",
-    methodology:
-      "I handled the design and backend using Google Antigravity for AI-assisted development, and worked with the Phulchhab team to define event pages, bilingual (English and Gujarati) content, and visitor planning information.",
-    insights: [
-      "What I built: A bilingual (English and Gujarati) website with event information, visit planning, a gallery, and media coverage, deployed on the company's domain.",
-      "Testing: Checked desktop and mobile views, navigation links, and English/Gujarati language switching across sections before deployment.",
-      "Visitor flow: Structured the site around Home → Plan Your Visit → Venue & Directions so attendees can find practical details quickly.",
-    ],
-    recommendation:
-      "Maintain updated event schedules and venue notices across both English and Gujarati pages throughout the event.",
-  },
-  {
     id: "shradhanjali-portal",
     title: "Shradhanjali — Death Notice Registry & Anniversary Reminder Portal",
     category: "ba",
     status: "In Use Internally",
-    badge: "Kutchmitra Staff · Internal System",
+    badge: "Kutchmitra Staff · Main BA Case Study",
     summary:
       "Internal staff portal for Kutchmitra to register death notices and family contacts, import Excel/CSV records with validation and duplicate detection, and schedule anniversary reminders 5–8 days in advance.",
     metric:
@@ -273,10 +239,44 @@ Pivot Table Summary (1,000 Unique Customers):
       "Complete WhatsApp provider setup to automate reminder delivery and track missing contacts and opt-outs directly in staff reports.",
   },
   {
+    id: "phulchhab-ram-katha",
+    title: "Phulchhab Ram Katha, Rajkot — Official Event Website",
+    category: "ba",
+    status: "Deployed · Live",
+    badge: "Janmabhoomi Group of Newspapers · Bilingual Event Portal",
+    summary:
+      "Bilingual (English and Gujarati) official event website for Phulchhab Ram Katha, Rajkot—providing visitors with dates, timings, venue, directions, event details, gallery, and media coverage.",
+    metric:
+      "Deployed live on company domain with bilingual English & Gujarati visitor navigation",
+    tags: ["Requirements", "Bilingual UX", "Visitor Flow", "Production"],
+    github: "",
+    live: "https://ramkatha.janmabhoomigroup.com/",
+    liveLabel: "Visit Live Website",
+    pipelineLabel: "VISITOR FLOW",
+    pipeline: [
+      "Home",
+      "Event Details",
+      "Plan Your Visit",
+      "Venue & Directions",
+      "Gallery & Media",
+    ],
+    problem:
+      "Visitors needed one central place for dates, timings, venue, directions, event details, and updates.",
+    methodology:
+      "I handled the design and backend using Google Antigravity for AI-assisted development, and worked with the Phulchhab team to define event pages, bilingual (English and Gujarati) content, and visitor planning information.",
+    insights: [
+      "What I built: A bilingual (English and Gujarati) website with event information, visit planning, a gallery, and media coverage, deployed on the company's domain.",
+      "Testing: Checked desktop and mobile views, navigation links, and English/Gujarati language switching across sections before deployment.",
+      "Visitor flow: Structured the site around Home → Plan Your Visit → Venue & Directions so attendees can find practical details quickly.",
+    ],
+    recommendation:
+      "Maintain updated event schedules and venue notices across both English and Gujarati pages throughout the event.",
+  },
+  {
     id: "kutchmitra-awards",
     title: "Kutchmitra Home & Decor Awards 2026 — Nomination Portal",
     category: "ba",
-    status: "Under Review · Live",
+    status: "In Progress · Under Review",
     badge: "Janmabhoomi Group · Kutchmitra",
     summary:
       "Awards and nomination portal for architects and firms in Kutch featuring 16 award categories, eligibility rules, a 6-step selection process, 5 jury criteria, and applicant registration/login.",
@@ -305,6 +305,38 @@ Pivot Table Summary (1,000 Unique Customers):
     ],
     recommendation:
       "Finalize stakeholder sign-off to open public nominations and track category-level submission counts.",
+  },
+  {
+    id: "digital-vyapar",
+    title: "Digital Vyapar — Digital Marketplace for Kutchi Businesses",
+    category: "ba",
+    status: "In Progress · Live",
+    badge: "Kutchmitra & Jain Youth Forum · Bilingual",
+    summary:
+      "A bilingual (English and Gujarati) platform designed to help buyers discover Kutchi artisans, traders, manufacturers, and service providers, and contact them on WhatsApp.",
+    metric:
+      "In development; live Vercel preview connecting buyers with Kutchi businesses via WhatsApp",
+    tags: ["Bilingual EN/GU", "Vendor Categories", "Backend", "Vercel"],
+    github: "",
+    live: "https://digital-vyapar-client.vercel.app/",
+    liveLabel: "Live Vercel Demo",
+    pipelineLabel: "DISCOVERY FLOW",
+    pipeline: [
+      "Browse Categories",
+      "Select Business",
+      "Switch EN / GU",
+      "WhatsApp Contact",
+    ],
+    problem:
+      "Buyers needed a centralized bilingual marketplace to discover Kutchi artisans, traders, manufacturers, and service providers.",
+    methodology:
+      "Handled design, backend, vendor category structuring, and testing with AI assistance using Google Antigravity.",
+    insights: [
+      "Built bilingual (English and Gujarati) discovery across artisan, trader, manufacturer, and service provider categories.",
+      "Direct WhatsApp contact integration lets buyers reach listed businesses without intermediate steps.",
+    ],
+    recommendation:
+      "Continue testing category filtering and WhatsApp contact links across devices before full rollout.",
   },
 ];
 
