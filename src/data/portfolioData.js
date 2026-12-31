@@ -47,9 +47,8 @@ export const experience = [
   {
     role: "Junior Web Developer — Business Systems & Data Workflows",
     company: "Janmabhoomi Group of Newspapers",
-    period: "6 Months · 2026",
+    period: "June 2026 – Present",
     location: "Mumbai, India",
-    badge: "BA / Data Focus",
     bullets: [
       "Gathered and translated editorial, event, and internal operational requirements into structured company web portals and digital workflows.",
       "Designed multi-category content, directory, and fulfillment data schemas to standardize intake validation and improve internal tracking.",
@@ -62,7 +61,6 @@ export const experience = [
     company: "Covo Del Bambino",
     period: "Jan 2025 – June 2026",
     location: "Mumbai, India",
-    badge: "Operations & KPIs",
     bullets: [
       "Managed structured student records, attendance logs, and operational documentation to support accurate daily reporting.",
       "Coordinated scheduling, operational documentation, and weekly status reporting across staff, parents, and management stakeholders.",

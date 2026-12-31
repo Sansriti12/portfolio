@@ -402,9 +402,6 @@ export default function App() {
                     <span className="font-medium text-[var(--text)]">{exp.company}</span>
                     <span>·</span>
                     <span>{exp.location}</span>
-                    <span className="font-mono px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
-                      {exp.badge}
-                    </span>
                   </div>
                   <ul className="list-disc pl-4 space-y-2 text-sm sm:text-base text-[var(--text-muted)] pt-1 leading-relaxed">
                     {exp.bullets.map((b, i) => (
