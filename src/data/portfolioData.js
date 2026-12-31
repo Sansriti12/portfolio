@@ -196,6 +196,7 @@ Pivot Table Summary (1,000 Unique Customers):
     github: "",
     live: "",
     internalOnly: true,
+    cardImage: "/screenshots/shradhanjali-data-quality.png",
     screenshots: [
       {
         src: "/screenshots/shradhanjali-import-wizard.png",

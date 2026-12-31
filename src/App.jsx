@@ -287,12 +287,16 @@ export default function App() {
                     </p>
                   </div>
 
-                  {project.dashboardImage && (
+                  {(project.dashboardImage || project.cardImage) && (
                     <div className="rounded-lg border border-[var(--border)] bg-white h-44 overflow-hidden relative">
                       <img
-                        src={project.dashboardImage}
-                        alt={`${project.title} Chart Preview`}
-                        className="w-full h-full object-cover object-[42%_26%] scale-125"
+                        src={project.dashboardImage || project.cardImage}
+                        alt={`${project.title} Preview`}
+                        className={
+                          project.dashboardImage
+                            ? "w-full h-full object-cover object-[42%_26%] scale-125"
+                            : "w-full h-full object-cover object-top"
+                        }
                       />
                     </div>
                   )}
