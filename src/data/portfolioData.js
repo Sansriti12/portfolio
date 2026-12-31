@@ -312,7 +312,7 @@ Pivot Table Summary (1,000 Unique Customers):
     metric:
       "In development; bilingual EN/GU vendor discovery with direct WhatsApp contact",
     tags: ["Bilingual EN/GU", "Vendor Categories", "Backend"],
-    github: "",
+    github: "https://github.com/Sansriti12/digital-vyapar",
     live: "",
     pipelineLabel: "DISCOVERY FLOW",
     pipeline: [
