@@ -125,7 +125,7 @@ export default function ResumeModal({ open, onClose }) {
           {/* Skills */}
           <div className="space-y-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Technical &amp; Analytical Skills
+              Skills
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {skillGroups.map((g) => (

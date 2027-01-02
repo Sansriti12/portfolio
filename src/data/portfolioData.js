@@ -1,6 +1,6 @@
 export const profile = {
   name: "Sansriti Dubey",
-  headline: "Data & Business Analyst | MSc Data Science Candidate",
+  headline: "Aspiring Data & Business Analyst | M.Sc. Data Science Student",
   subheadline:
     "B.Sc. Computer Science graduate, now pursuing M.Sc. Data Science. In 6 months at Janmabhoomi Group, I turned stakeholder requirements into digital portals and workflows. Seeking entry-level Data Analyst or Business Analyst roles using SQL, Excel, Python and Power BI.",
   location: "Mumbai, Maharashtra, India · Open to Remote",
@@ -9,10 +9,10 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sansritidubey",
   github: "https://github.com/Sansriti12",
   stats: [
-    { label: "BSc CS CGPA", value: "9.4" },
-    { label: "FY BSc CS Rank", value: "3rd" },
-    { label: "Industry Experience", value: "6 Mo" },
-    { label: "MSc Data Science", value: "2028" },
+    { label: "B.Sc. CGPA", value: "9.4" },
+    { label: "First-Year Rank", value: "3rd" },
+    { label: "Industry Experience", value: "6 Months" },
+    { label: "M.Sc. Data Science", value: "2028" },
   ],
 };
 
@@ -45,7 +45,7 @@ export const methodology = [
 
 export const experience = [
   {
-    role: "Junior Web Developer — Business Systems & Data Workflows",
+    role: "Junior Web Developer",
     company: "Janmabhoomi Group of Newspapers",
     period: "June 2026 – Present",
     location: "Mumbai, India",
@@ -57,7 +57,7 @@ export const experience = [
     ],
   },
   {
-    role: "Admin Executive — Operations & Data Reporting",
+    role: "Admin Executive",
     company: "Covo Del Bambino",
     period: "Jan 2025 – June 2026",
     location: "Mumbai, India",
@@ -84,7 +84,7 @@ export const education = [
     period: "2023 – April 2026",
     status: "Completed · 9.4 CGPA",
     highlights:
-      "Secured 3rd Rank in First Year B.Sc. CS. Core coursework in DBMS, MySQL, Python, OOP, and Web Technologies.",
+      "Secured 3rd Rank in First Year B.Sc. Computer Science. Core coursework in DBMS, MySQL, Python, OOP, and Web Technologies.",
   },
 ];
 
@@ -116,7 +116,7 @@ export const skillGroups = [
     ],
   },
   {
-    title: "Supporting Web & Git",
+    title: "Web & Version Control",
     items: [
       "HTML / CSS",
       "Git & GitHub",
@@ -129,7 +129,7 @@ export const projects = [
     id: "bike-sales-excel",
     title: "Bike Sales Data Analysis — Interactive Excel Dashboard",
     category: "da",
-    status: "Excel project",
+    status: "Excel Project",
     badge: "Excel Analytics · 1,000 Customer Records",
     summary:
       "Middle-aged buyers (31–55) converted at 54.0% vs. the 48.1% overall purchase rate across 1,000 cleaned customer records (481 buyers). Built 3 Pivot Tables and an interactive Excel dashboard with slicers.",
@@ -185,7 +185,7 @@ Pivot Table Summary (1,000 Unique Customers):
     title: "Shradhanjali — Death Notice Registry & Anniversary Reminder Portal",
     category: "ba",
     status: "Internal",
-    badge: "Kutchmitra Staff · Main BA Case Study",
+    badge: "Kutchmitra Staff · Business Analysis Case Study",
     summary:
       "Internal staff portal for Kutchmitra to register death notices and family contacts, import Excel/CSV records with validation and duplicate detection, and schedule anniversary reminders 5–8 days in advance.",
     metric:
@@ -339,6 +339,7 @@ export const otherProjects = [
     desc: "Service marketplace connecting users with local workers, including worker verification and admin management.",
     github: "https://github.com/Sansriti12/karmigo",
     live: "https://karmigo-karmigofrontend-pho4h8lvm.vercel.app",
+    liveLabel: "Live Demo",
   },
   {
     title: "VPLY Centre — Telephone Diary",
@@ -346,12 +347,14 @@ export const otherProjects = [
     desc: "Searchable business contact and location directory built for the plywood and laminates industry.",
     github: "https://github.com/Sansriti12/vply-new",
     live: "https://dhruvparmar17.github.io/vply-centre-new/",
+    liveLabel: "Live Demo",
   },
   {
     title: "SQL, Python & NumPy Practice",
-    type: "Analytics Practice Repos",
+    type: "Practice Repositories",
     desc: "Foundational repositories covering MySQL queries, Python scripting, and NumPy array operations.",
     github: "https://github.com/Sansriti12/SQL-practice",
     live: "https://github.com/Sansriti12/python-practice",
+    liveLabel: "Repository",
   },
 ];

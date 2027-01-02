@@ -109,12 +109,12 @@ export default function App() {
             >
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <a
-              href={`mailto:${profile.email}`}
+            <button
+              onClick={() => setResumeOpen(true)}
               className="px-3.5 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
             >
-              Hire Me
-            </a>
+              Resume
+            </button>
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
@@ -181,7 +181,7 @@ export default function App() {
                 href="#projects"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Explore Case Studies
+                View Projects
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <button
@@ -212,11 +212,11 @@ export default function App() {
             </div>
           </div>
 
-          {/* Candidate Snapshot Card */}
+          {/* Profile Highlights Card */}
           <div className="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
             <div className="border-b border-[var(--border)] pb-3">
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                Candidate Snapshot
+                Profile Highlights
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -235,7 +235,7 @@ export default function App() {
               ))}
             </div>
             <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
-              <span className="text-[var(--text-muted)]">Target Stack</span>
+              <span className="text-[var(--text-muted)]">Core Tools</span>
               <span className="font-mono text-[var(--accent)]">SQL · Excel · Python · Power BI</span>
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function App() {
                 Featured Projects
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-muted)] mt-1">
-                Select any project to inspect the <span className="text-[var(--text)] font-medium">Business Problem, Requirements, Visitor Flow, or Excel Dashboard</span>.
+                Select a project to see the problem, process and outcome.
               </p>
             </div>
           </div>
@@ -326,7 +326,7 @@ export default function App() {
           {/* Smaller Other Projects Section */}
           <div className="pt-8 space-y-4">
             <h3 className="text-lg sm:text-xl font-bold tracking-tight border-b border-[var(--border)] pb-3">
-              Other Projects &amp; College Work
+              Other Projects
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {otherProjects.map((item) => (
@@ -362,7 +362,7 @@ export default function App() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
                       >
-                        Live / Repo
+                        {item.liveLabel || "Live Demo"}
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -453,7 +453,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-[var(--accent)]" />
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-              Technical &amp; Analytical Skills
+              Skills
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -488,7 +488,7 @@ export default function App() {
         >
           <div className="space-y-2 max-w-xl">
             <h2 className="text-xl font-bold tracking-tight">
-              Let’s Work Together
+              Get in Touch
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
               Actively seeking <strong className="text-[var(--text)]">Data Analyst</strong> and{" "}
