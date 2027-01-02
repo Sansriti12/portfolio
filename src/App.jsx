@@ -506,10 +506,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               {copiedEmail ? (
                 <>
@@ -527,7 +527,7 @@ export default function App() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
             >
               <LinkedInIcon className="w-3.5 h-3.5" />
               LinkedIn
@@ -536,7 +536,7 @@ export default function App() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
             >
               <GitHubIcon className="w-3.5 h-3.5" />
               GitHub
@@ -546,7 +546,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[var(--border)] py-6 text-center text-xs text-[var(--text-muted)] print:hidden">
-        © {new Date().getFullYear()} {profile.name} · Built with React, Vite &amp; Tailwind CSS
+        © 2027 Sansriti Dubey
       </footer>
 
       {/* Case Study Modal */}
