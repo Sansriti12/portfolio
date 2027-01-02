@@ -56,18 +56,36 @@ export default function ProjectModal({ project, onClose }) {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const hasExtraTabs = Boolean(
+    project.chartData ||
+      project.snippet ||
+      project.dashboardImage ||
+      (project.screenshots && project.screenshots.length > 0)
+  );
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-2xl"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 border-b border-[var(--border)] bg-[var(--surface)]">
-          <div className="space-y-1">
+        {/* Fixed Close Button */}
+        <div className="sticky top-0 z-20 flex justify-end p-3 pointer-events-none">
+          <button
+            onClick={onClose}
+            aria-label="Close modal"
+            className="pointer-events-auto p-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur text-[var(--text-muted)] hover:text-[var(--text)] shadow-md transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Scrollable Header */}
+        <div className="-mt-10 px-5 pb-4 border-b border-[var(--border)]">
+          <div className="space-y-1 pr-10">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
                 {project.status}
@@ -80,98 +98,108 @@ export default function ProjectModal({ project, onClose }) {
               {project.title}
             </h3>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
 
-        {/* Pipeline / Visitor Flow Strip */}
-        <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] flex flex-wrap items-center gap-2 text-xs font-mono">
-          <span className="text-[var(--text-muted)] mr-1">
+        {/* Pipeline / Visitor Flow / Vertical Selection Flow */}
+        <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-mono">
+          <div className="text-[var(--text-muted)] mb-2">
             {project.pipelineLabel || "PIPELINE"}:
-          </span>
-          {project.pipeline.map((step, idx) => (
-            <React.Fragment key={step}>
-              <span className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)]">
-                {step}
-              </span>
-              {idx < project.pipeline.length - 1 && (
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
-              )}
-            </React.Fragment>
-          ))}
+          </div>
+          {project.pipelineVertical ? (
+            <ol className="space-y-1.5">
+              {project.pipeline.map((step, idx) => (
+                <li key={step} className="flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-[11px] font-semibold shrink-0">
+                    {idx + 1}
+                  </span>
+                  <span className="text-[var(--text)]">{step}</span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              {project.pipeline.map((step, idx) => (
+                <React.Fragment key={step}>
+                  <span className="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface)]">
+                    {step}
+                  </span>
+                  {idx < project.pipeline.length - 1 && (
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Tabs */}
-        <div className="px-5 pt-3 flex items-center gap-2 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap">
-          <button
-            onClick={() => setActiveTab("case-study")}
-            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-              activeTab === "case-study"
-                ? "border-[var(--accent)] text-[var(--accent)]"
-                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5" />
-            BA / DA Case Study
-          </button>
-          {project.chartData && (
+        {/* Tabs (only shown when there are 2+ tabs) */}
+        {hasExtraTabs && (
+          <div className="px-5 pt-3 flex items-center gap-2 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap">
             <button
-              onClick={() => setActiveTab("metrics")}
+              onClick={() => setActiveTab("case-study")}
               className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "metrics"
+                activeTab === "case-study"
                   ? "border-[var(--accent)] text-[var(--accent)]"
                   : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
               }`}
             >
-              <BarChart3 className="w-3.5 h-3.5" />
-              Visual Metrics
+              <FileText className="w-3.5 h-3.5" />
+              BA / DA Case Study
             </button>
-          )}
-          {project.snippet && (
-            <button
-              onClick={() => setActiveTab("code")}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "code"
-                  ? "border-[var(--accent)] text-[var(--accent)]"
-                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-              }`}
-            >
-              <Terminal className="w-3.5 h-3.5" />
-              {project.codeTabLabel || "Formulas & Output"}
-            </button>
-          )}
-          {project.dashboardImage && (
-            <button
-              onClick={() => setActiveTab("dashboard")}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "dashboard"
-                  ? "border-[var(--accent)] text-[var(--accent)]"
-                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-              }`}
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              Excel Dashboard
-            </button>
-          )}
-          {project.screenshots && project.screenshots.length > 0 && (
-            <button
-              onClick={() => setActiveTab("screenshots")}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "screenshots"
-                  ? "border-[var(--accent)] text-[var(--accent)]"
-                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
-              }`}
-            >
-              <Images className="w-3.5 h-3.5" />
-              Screenshots ({project.screenshots.length})
-            </button>
-          )}
-        </div>
+            {project.chartData && (
+              <button
+                onClick={() => setActiveTab("metrics")}
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                  activeTab === "metrics"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                Visual Metrics
+              </button>
+            )}
+            {project.snippet && (
+              <button
+                onClick={() => setActiveTab("code")}
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                  activeTab === "code"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                <Terminal className="w-3.5 h-3.5" />
+                {project.codeTabLabel || "Formulas & Output"}
+              </button>
+            )}
+            {project.dashboardImage && (
+              <button
+                onClick={() => setActiveTab("dashboard")}
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                  activeTab === "dashboard"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" />
+                Excel Dashboard
+              </button>
+            )}
+            {project.screenshots && project.screenshots.length > 0 && (
+              <button
+                onClick={() => setActiveTab("screenshots")}
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+                  activeTab === "screenshots"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                <Images className="w-3.5 h-3.5" />
+                Screenshots ({project.screenshots.length})
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Body */}
         <div className="p-5 space-y-4">
@@ -215,7 +243,7 @@ export default function ProjectModal({ project, onClose }) {
               </div>
               <div className="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]">
                 <h4 className="font-semibold text-xs uppercase tracking-wider text-[var(--success)] mb-1">
-                  4. Business Recommendation
+                  4. Next Steps
                 </h4>
                 <p className="text-xs sm:text-sm text-[var(--text)]">
                   {project.recommendation}

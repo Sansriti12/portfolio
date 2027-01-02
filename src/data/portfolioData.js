@@ -132,7 +132,7 @@ export const projects = [
     status: "Excel Project",
     badge: "Excel Analytics · 1,000 Customer Records",
     summary:
-      "Middle-aged buyers (31–55) converted at 54.0% vs. the 48.1% overall purchase rate across 1,000 cleaned customer records (481 buyers). Built 3 Pivot Tables and an interactive Excel dashboard with slicers.",
+      "Analyzed 1,000 cleaned customer records (481 buyers). Middle-aged buyers (31–55) converted at 54.0% vs. 48.1% overall.",
     metric:
       "54.0% Middle Age conversion vs. 48.1% overall (481/1,000); 2–5 Mi peaked at 58.6%",
     tags: ["Excel", "Pivot Tables", "Data Cleaning", "Slicers"],
@@ -187,7 +187,7 @@ Pivot Table Summary (1,000 Unique Customers):
     status: "Internal",
     badge: "Kutchmitra Staff · Business Analysis Case Study",
     summary:
-      "Internal staff portal for Kutchmitra to register death notices and family contacts, import Excel/CSV records with validation and duplicate detection, and schedule anniversary reminders 5–8 days in advance.",
+      "Internal Kutchmitra portal to register death notices, import Excel/CSV records with validation, and schedule anniversary reminders.",
     metric:
       "In use internally; WhatsApp delivery is awaiting provider setup",
     tags: ["Requirements", "CSV/Excel Import", "Validation", "Workflows"],
@@ -239,7 +239,7 @@ Pivot Table Summary (1,000 Unique Customers):
     status: "Live",
     badge: "Janmabhoomi Group of Newspapers · Bilingual Event Portal",
     summary:
-      "Bilingual (English and Gujarati) official event website for Phulchhab Ram Katha, Rajkot—providing visitors with dates, timings, venue, directions, event details, gallery, and media coverage.",
+      "Bilingual (English and Gujarati) event website for Phulchhab Ram Katha, Rajkot with schedules, venue directions, gallery, and updates.",
     metric:
       "Deployed live on company domain with bilingual English & Gujarati visitor navigation",
     tags: ["Requirements", "Bilingual UX", "Visitor Flow", "Production"],
@@ -273,19 +273,20 @@ Pivot Table Summary (1,000 Unique Customers):
     status: "In development",
     badge: "Janmabhoomi Group · Kutchmitra",
     summary:
-      "Awards and nomination portal for architects and firms in Kutch featuring 16 award categories, eligibility rules, a 6-step selection process, 5 jury criteria, and applicant registration/login.",
+      "A nomination website for architects and firms in Kutch, with award categories and eligibility rules.",
     metric:
-      "Under review; structured 16 categories with 3-category nomination limit",
+      "In development; structured 16 award categories with a 3-category nomination limit",
     tags: ["Requirements", "Backend & DB", "Business Rules"],
-    github: "https://github.com/Sansriti12/kutchmitra-home-decor-awards-2026",
+    github: "",
     live: "",
     pipelineLabel: "SELECTION FLOW",
+    pipelineVertical: true,
     pipeline: [
-      "Eligibility Check",
-      "Up to 3 Categories",
-      "Register & Login",
-      "Submit Nomination",
-      "Jury Evaluation",
+      "Check Eligibility & 16 Categories",
+      "Register & Applicant Login",
+      "Select Up to 3 Categories",
+      "Submit Project Nomination (2024–2026)",
+      "6-Step Selection & 5 Jury Criteria",
     ],
     problem:
       "Architects and firms in Kutch need one place to check eligibility, choose categories, and submit nominations.",
@@ -294,10 +295,9 @@ Pivot Table Summary (1,000 Unique Customers):
     insights: [
       "What it includes: 16 award categories with descriptions, eligibility rules and a six-step selection process, five jury evaluation criteria and jury profiles, and registration and applicant login pages.",
       "Key business rules: Each applicant can nominate in up to 3 categories. Projects must be in Kutch district and completed between 2024 and 2026.",
-      "Status: Under review before public launch.",
     ],
     recommendation:
-      "Finalize stakeholder sign-off to open public nominations and track category-level submission counts.",
+      "Finalize stakeholder review to open public nominations and track category-level submission counts.",
   },
   {
     id: "digital-vyapar",
@@ -306,7 +306,7 @@ Pivot Table Summary (1,000 Unique Customers):
     status: "In development",
     badge: "Kutchmitra & Jain Youth Forum · Bilingual",
     summary:
-      "A bilingual (English and Gujarati) platform designed to help buyers discover Kutchi artisans, traders, manufacturers, and service providers, and contact them on WhatsApp.",
+      "A bilingual (English and Gujarati) marketplace helping buyers discover Kutchi artisans, traders, manufacturers, and service providers.",
     metric:
       "In development; bilingual EN/GU vendor discovery with direct WhatsApp contact",
     tags: ["Bilingual EN/GU", "Vendor Categories", "Backend"],

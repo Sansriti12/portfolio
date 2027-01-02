@@ -176,37 +176,37 @@ export default function App() {
               {profile.subheadline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pt-1 pb-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
               >
                 View Projects
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <button
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium hover:border-[var(--accent)] transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
               >
-                <FileText className="w-4 h-4 text-[var(--accent)]" />
-                View Resume
+                <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
+                Resume
               </button>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium hover:border-[var(--accent)] transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
               >
-                <GitHubIcon className="w-4 h-4" />
+                <GitHubIcon className="w-3.5 h-3.5" />
                 GitHub
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium hover:border-[var(--accent)] transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
               >
-                <LinkedInIcon className="w-4 h-4" />
+                <LinkedInIcon className="w-3.5 h-3.5" />
                 LinkedIn
               </a>
             </div>
@@ -282,7 +282,7 @@ export default function App() {
                     <h3 className="text-lg font-semibold group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-3">
+                    <p className="text-sm sm:text-base text-[var(--text-muted)] mt-2 leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
@@ -314,7 +314,7 @@ export default function App() {
                         </span>
                       ))}
                     </div>
-                    <span className="text-xs sm:text-sm font-medium text-[var(--accent)] group-hover:underline">
+                    <span className="ml-auto text-xs sm:text-sm font-medium text-[var(--accent)] group-hover:underline">
                       View case study →
                     </span>
                   </div>
@@ -506,15 +506,15 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto">
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] text-xs font-semibold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
             >
               {copiedEmail ? (
                 <>
                   <Check className="w-3.5 h-3.5" />
-                  Email Copied
+                  Copied
                 </>
               ) : (
                 <>
@@ -527,7 +527,7 @@ export default function App() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
             >
               <LinkedInIcon className="w-3.5 h-3.5" />
               LinkedIn
@@ -536,7 +536,7 @@ export default function App() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium hover:border-[var(--accent)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium whitespace-nowrap shrink-0 hover:border-[var(--accent)] transition-colors"
             >
               <GitHubIcon className="w-3.5 h-3.5" />
               GitHub
